@@ -1,0 +1,6647 @@
+{
+  "generated_at": "2026-07-04T13:42:19.680523+00:00",
+  "campaign": "World Cup — Surprising Truths",
+  "purpose": "Layer 1 foundation: data dictionary and cleaned Kaggle bundle for World Cup discovery/visualization experiments.",
+  "datasets": {
+    "mominullptr/fifa-world-cup-2026-dataset": {
+      "title": "FIFA World Cup 2026 - Live Results & Updated Stats",
+      "subtitle": "48-team matches, squads, xG, events & team stats — updated daily",
+      "last_updated": "2026-07-04T05:13:07.543Z",
+      "current_version": 45,
+      "download_count": 2145,
+      "vote_count": 48,
+      "usability_rating": 1.0,
+      "local_dir": "mominullptr_fifa-world-cup-2026-dataset",
+      "scope": "2026 tournament, relational, updated during the tournament",
+      "primary_use": "Current-tournament match, event, lineup, squad, player-stat, venue and referee discovery.",
+      "license": "CC0: Public Domain",
+      "url": "https://www.kaggle.com/datasets/mominullptr/fifa-world-cup-2026-dataset"
+    },
+    "abecklas/fifa-world-cup": {
+      "title": "FIFA World Cup",
+      "subtitle": "All the results from World Cups",
+      "last_updated": "2018-04-23T13:40:35.857Z",
+      "current_version": 5,
+      "download_count": 101434,
+      "vote_count": 1073,
+      "usability_rating": 0.88235295,
+      "local_dir": "abecklas_fifa-world-cup",
+      "scope": "Historical World Cups, 1930-2014 in source files",
+      "primary_use": "Legacy player lineup/event annotations and tournament summaries; needs blank-row cleanup.",
+      "license": "CC0: Public Domain",
+      "url": "https://www.kaggle.com/datasets/abecklas/fifa-world-cup"
+    },
+    "evangower/fifa-world-cup": {
+      "title": "FIFA World Cup",
+      "subtitle": "Dataset of every match played in FIFA World Cup history from 1930 to 2018",
+      "last_updated": "2022-11-07T16:29:25.423Z",
+      "current_version": 3,
+      "download_count": 5006,
+      "vote_count": 72,
+      "usability_rating": 1.0,
+      "local_dir": "evangower_fifa-world-cup",
+      "scope": "Historical World Cup matches and tournaments, 1930-2018 in downloaded files",
+      "primary_use": "Clean match-level historical results with dates, stage, outcome and winner/loser fields.",
+      "license": "CC0: Public Domain",
+      "url": "https://www.kaggle.com/datasets/evangower/fifa-world-cup"
+    }
+  },
+  "tables": [
+    {
+      "table_id": "historical_abecklas.WorldCupMatches",
+      "source_dataset": "abecklas/fifa-world-cup",
+      "source_file": "data/raw/abecklas_fifa-world-cup/WorldCupMatches.csv",
+      "clean_file_csv": "data/clean/historical_abecklas__WorldCupMatches.csv",
+      "clean_file_parquet": "data/clean/historical_abecklas__WorldCupMatches.parquet",
+      "rows_raw": 4572,
+      "rows_clean": 852,
+      "columns_raw": [
+        "Year",
+        "Datetime",
+        "Stage",
+        "Stadium",
+        "City",
+        "Home Team Name",
+        "Home Team Goals",
+        "Away Team Goals",
+        "Away Team Name",
+        "Win conditions",
+        "Attendance",
+        "Half-time Home Goals",
+        "Half-time Away Goals",
+        "Referee",
+        "Assistant 1",
+        "Assistant 2",
+        "RoundID",
+        "MatchID",
+        "Home Team Initials",
+        "Away Team Initials"
+      ],
+      "columns_clean": [
+        "year",
+        "datetime",
+        "stage",
+        "stadium",
+        "city",
+        "home_team_name",
+        "home_team_goals",
+        "away_team_goals",
+        "away_team_name",
+        "win_conditions",
+        "attendance",
+        "half_time_home_goals",
+        "half_time_away_goals",
+        "referee",
+        "assistant_1",
+        "assistant_2",
+        "roundid",
+        "matchid",
+        "home_team_initials",
+        "away_team_initials"
+      ],
+      "grain": "One historical match row before cleanup; source contains trailing blank rows.",
+      "data_class": "post-match historical match data",
+      "recommended_role": "Historical match facts through 2014 where legacy columns are needed; clean blank rows first.",
+      "candidate_key": [
+        "matchid"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "matchid"
+        ],
+        "unique": false,
+        "duplicate_rows": 32,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "year": {
+          "dtype": "float64",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 20,
+          "sample_values": [
+            "1930.0",
+            "1934.0",
+            "1938.0",
+            "1950.0",
+            "1954.0"
+          ],
+          "min": 1930.0,
+          "max": 2014.0,
+          "mean": 1985.0892
+        },
+        "datetime": {
+          "dtype": "str",
+          "non_null": 842,
+          "nulls": 10,
+          "null_pct": 1.17,
+          "distinct": 329,
+          "sample_values": [
+            "1930-07-13",
+            "1930-07-14",
+            "1930-07-15",
+            "1930-07-16",
+            "1930-07-17"
+          ],
+          "top_values": [
+            {
+              "value": "1934-05-27",
+              "count": 8
+            },
+            {
+              "value": "1958-06-08",
+              "count": 8
+            },
+            {
+              "value": "1958-06-15",
+              "count": 8
+            },
+            {
+              "value": "1958-06-11",
+              "count": 7
+            },
+            {
+              "value": "1938-06-05",
+              "count": 6
+            },
+            {
+              "value": "1950-07-02",
+              "count": 5
+            },
+            {
+              "value": "1934-05-31",
+              "count": 4
+            },
+            {
+              "value": "1938-06-12",
+              "count": 4
+            }
+          ]
+        },
+        "stage": {
+          "dtype": "str",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 23,
+          "sample_values": [
+            "Group 1",
+            "Group 4",
+            "Group 2",
+            "Group 3",
+            "Semi-finals"
+          ],
+          "top_values": [
+            {
+              "value": "Round of 16",
+              "count": 72
+            },
+            {
+              "value": "Quarter-finals",
+              "count": 66
+            },
+            {
+              "value": "Group 1",
+              "count": 62
+            },
+            {
+              "value": "Group B",
+              "count": 60
+            },
+            {
+              "value": "Group A",
+              "count": 60
+            },
+            {
+              "value": "Group 2",
+              "count": 59
+            },
+            {
+              "value": "Group 3",
+              "count": 56
+            },
+            {
+              "value": "Group 4",
+              "count": 55
+            }
+          ]
+        },
+        "stadium": {
+          "dtype": "str",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 181,
+          "sample_values": [
+            "Pocitos",
+            "Parque Central",
+            "Estadio Centenario",
+            "Stadio Benito Mussolini",
+            "Giorgio Ascarelli"
+          ],
+          "top_values": [
+            {
+              "value": "Estadio Azteca",
+              "count": 19
+            },
+            {
+              "value": "Jalisco",
+              "count": 14
+            },
+            {
+              "value": "Olympiastadion",
+              "count": 14
+            },
+            {
+              "value": "Nou Camp - Estadio Le�n",
+              "count": 11
+            },
+            {
+              "value": "Estadio Centenario",
+              "count": 10
+            },
+            {
+              "value": "Nacional",
+              "count": 10
+            },
+            {
+              "value": "Estadio Nacional",
+              "count": 10
+            },
+            {
+              "value": "Estadio do Maracana",
+              "count": 10
+            }
+          ]
+        },
+        "city": {
+          "dtype": "str",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 151,
+          "sample_values": [
+            "Montevideo",
+            "Turin",
+            "Naples",
+            "Milan",
+            "Bologna"
+          ],
+          "top_values": [
+            {
+              "value": "Mexico City",
+              "count": 23
+            },
+            {
+              "value": "Montevideo",
+              "count": 18
+            },
+            {
+              "value": "Rio De Janeiro",
+              "count": 18
+            },
+            {
+              "value": "Guadalajara",
+              "count": 17
+            },
+            {
+              "value": "Johannesburg",
+              "count": 15
+            },
+            {
+              "value": "Sao Paulo",
+              "count": 14
+            },
+            {
+              "value": "Buenos Aires",
+              "count": 12
+            },
+            {
+              "value": "Belo Horizonte",
+              "count": 11
+            }
+          ]
+        },
+        "home_team_name": {
+          "dtype": "str",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 78,
+          "sample_values": [
+            "France",
+            "USA",
+            "Yugoslavia",
+            "Romania",
+            "Argentina"
+          ],
+          "top_values": [
+            {
+              "value": "Brazil",
+              "count": 82
+            },
+            {
+              "value": "Italy",
+              "count": 57
+            },
+            {
+              "value": "Argentina",
+              "count": 54
+            },
+            {
+              "value": "Germany FR",
+              "count": 43
+            },
+            {
+              "value": "England",
+              "count": 35
+            },
+            {
+              "value": "Germany",
+              "count": 34
+            },
+            {
+              "value": "Netherlands",
+              "count": 32
+            },
+            {
+              "value": "France",
+              "count": 31
+            }
+          ]
+        },
+        "home_team_goals": {
+          "dtype": "float64",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 11,
+          "sample_values": [
+            "4.0",
+            "3.0",
+            "2.0",
+            "1.0",
+            "6.0"
+          ],
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 1.811
+        },
+        "away_team_goals": {
+          "dtype": "float64",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 7,
+          "sample_values": [
+            "1.0",
+            "0.0",
+            "3.0",
+            "2.0",
+            "5.0"
+          ],
+          "min": 0.0,
+          "max": 7.0,
+          "mean": 1.0223
+        },
+        "away_team_name": {
+          "dtype": "str",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 83,
+          "sample_values": [
+            "Mexico",
+            "Belgium",
+            "Brazil",
+            "Peru",
+            "France"
+          ],
+          "top_values": [
+            {
+              "value": "Mexico",
+              "count": 38
+            },
+            {
+              "value": "France",
+              "count": 30
+            },
+            {
+              "value": "Spain",
+              "count": 29
+            },
+            {
+              "value": "Argentina",
+              "count": 27
+            },
+            {
+              "value": "England",
+              "count": 27
+            },
+            {
+              "value": "Brazil",
+              "count": 26
+            },
+            {
+              "value": "Italy",
+              "count": 26
+            },
+            {
+              "value": "Belgium",
+              "count": 25
+            }
+          ]
+        },
+        "win_conditions": {
+          "dtype": "str",
+          "non_null": 65,
+          "nulls": 787,
+          "null_pct": 92.37,
+          "distinct": 42,
+          "sample_values": [
+            "Austria win after extra time",
+            "Italy win after extra time",
+            "Brazil win after extra time",
+            "Czechoslovakia win after extra time",
+            "Hungary win after extra time"
+          ],
+          "top_values": [
+            {
+              "value": "Italy win after extra time",
+              "count": 5
+            },
+            {
+              "value": "Argentina win after extra time",
+              "count": 4
+            },
+            {
+              "value": "Germany win after extra time",
+              "count": 4
+            },
+            {
+              "value": "England win after extra time",
+              "count": 3
+            },
+            {
+              "value": "Belgium win after extra time",
+              "count": 3
+            },
+            {
+              "value": "Brazil win on penalties (3 - 2)",
+              "count": 3
+            },
+            {
+              "value": "Win on Golden Goal",
+              "count": 3
+            },
+            {
+              "value": "France win on penalties (3 - 4)",
+              "count": 2
+            }
+          ]
+        },
+        "attendance": {
+          "dtype": "float64",
+          "non_null": 850,
+          "nulls": 2,
+          "null_pct": 0.23,
+          "distinct": 622,
+          "sample_values": [
+            "4444.0",
+            "18346.0",
+            "24059.0",
+            "2549.0",
+            "23409.0"
+          ],
+          "min": 2000.0,
+          "max": 173850.0,
+          "mean": 45164.8
+        },
+        "half_time_home_goals": {
+          "dtype": "float64",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 7,
+          "sample_values": [
+            "3.0",
+            "2.0",
+            "1.0",
+            "0.0",
+            "4.0"
+          ],
+          "min": 0.0,
+          "max": 6.0,
+          "mean": 0.7089
+        },
+        "half_time_away_goals": {
+          "dtype": "float64",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 6,
+          "sample_values": [
+            "0.0",
+            "1.0",
+            "2.0",
+            "4.0",
+            "3.0"
+          ],
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 0.4284
+        },
+        "referee": {
+          "dtype": "str",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 366,
+          "sample_values": [
+            "LOMBARDI Domingo (URU)",
+            "MACIAS Jose (ARG)",
+            "TEJADA Anibal (URU)",
+            "WARNKEN Alberto (CHI)",
+            "REGO Gilberto (BRA)"
+          ],
+          "top_values": [
+            {
+              "value": "Ravshan IRMATOV (UZB)",
+              "count": 10
+            },
+            {
+              "value": "QUINIOU Joel (FRA)",
+              "count": 8
+            },
+            {
+              "value": "RODRIGUEZ Marco (MEX)",
+              "count": 8
+            },
+            {
+              "value": "LARRIONDA Jorge (URU)",
+              "count": 8
+            },
+            {
+              "value": "ARCHUNDIA Benito (MEX)",
+              "count": 8
+            },
+            {
+              "value": "LANGENUS Jean (BEL)",
+              "count": 7
+            },
+            {
+              "value": "GRIFFITHS Benjamin (WAL)",
+              "count": 7
+            },
+            {
+              "value": "GARDEAZABAL Juan (ESP)",
+              "count": 7
+            }
+          ]
+        },
+        "assistant_1": {
+          "dtype": "str",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 387,
+          "sample_values": [
+            "CRISTOPHE Henry (BEL)",
+            "MATEUCCI Francisco (URU)",
+            "VALLARINO Ricardo (URU)",
+            "LANGENUS Jean (BEL)",
+            "SAUCEDO Ulises (BOL)"
+          ],
+          "top_values": [
+            {
+              "value": "BERANEK Alois (AUT)",
+              "count": 7
+            },
+            {
+              "value": "GONZALEZ ARCHUNDIA Alfonso (MEX)",
+              "count": 7
+            },
+            {
+              "value": "VERGARA Hector (CAN)",
+              "count": 7
+            },
+            {
+              "value": "HERMANS Peter (BEL)",
+              "count": 7
+            },
+            {
+              "value": "ACHIK Redouane (MAR)",
+              "count": 7
+            },
+            {
+              "value": "FREDRIKSSON Erik (SWE)",
+              "count": 6
+            },
+            {
+              "value": "SHARP Philip (ENG)",
+              "count": 6
+            },
+            {
+              "value": "Renato FAVERANI (ITA)",
+              "count": 6
+            }
+          ]
+        },
+        "assistant_2": {
+          "dtype": "str",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 408,
+          "sample_values": [
+            "REGO Gilberto (BRA)",
+            "WARNKEN Alberto (CHI)",
+            "BALWAY Thomas (FRA)",
+            "MATEUCCI Francisco (URU)",
+            "RADULESCU Constantin (ROU)"
+          ],
+          "top_values": [
+            {
+              "value": "KOCHKAROV Bakhadyr (KGZ)",
+              "count": 10
+            },
+            {
+              "value": "LISTKIEWICZ Michal (POL)",
+              "count": 7
+            },
+            {
+              "value": "VERGARA Hector (CAN)",
+              "count": 7
+            },
+            {
+              "value": "VROMANS Walter (BEL)",
+              "count": 7
+            },
+            {
+              "value": "YUSTE Juan (ESP)",
+              "count": 7
+            },
+            {
+              "value": "DANTE Dramane (MLI)",
+              "count": 6
+            },
+            {
+              "value": "AMLER Evzen (CZE)",
+              "count": 6
+            },
+            {
+              "value": "Andrea STEFANI (ITA)",
+              "count": 6
+            }
+          ]
+        },
+        "roundid": {
+          "dtype": "float64",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 101,
+          "sample_values": [
+            "201.0",
+            "202.0",
+            "405.0",
+            "204.0",
+            "418.0"
+          ],
+          "min": 201.0,
+          "max": 97410600.0,
+          "mean": 10661772.5915
+        },
+        "matchid": {
+          "dtype": "float64",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 836,
+          "sample_values": [
+            "1096.0",
+            "1090.0",
+            "1093.0",
+            "1098.0",
+            "1085.0"
+          ],
+          "min": 25.0,
+          "max": 300186515.0,
+          "mean": 61346867.5528
+        },
+        "home_team_initials": {
+          "dtype": "str",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 77,
+          "sample_values": [
+            "FRA",
+            "USA",
+            "YUG",
+            "ROU",
+            "ARG"
+          ],
+          "top_values": [
+            {
+              "value": "BRA",
+              "count": 82
+            },
+            {
+              "value": "ITA",
+              "count": 57
+            },
+            {
+              "value": "ARG",
+              "count": 54
+            },
+            {
+              "value": "FRG",
+              "count": 43
+            },
+            {
+              "value": "ENG",
+              "count": 35
+            },
+            {
+              "value": "GER",
+              "count": 34
+            },
+            {
+              "value": "NED",
+              "count": 32
+            },
+            {
+              "value": "FRA",
+              "count": 31
+            }
+          ]
+        },
+        "away_team_initials": {
+          "dtype": "str",
+          "non_null": 852,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 82,
+          "sample_values": [
+            "MEX",
+            "BEL",
+            "BRA",
+            "PER",
+            "FRA"
+          ],
+          "top_values": [
+            {
+              "value": "MEX",
+              "count": 38
+            },
+            {
+              "value": "FRA",
+              "count": 30
+            },
+            {
+              "value": "ESP",
+              "count": 29
+            },
+            {
+              "value": "ARG",
+              "count": 27
+            },
+            {
+              "value": "ENG",
+              "count": 27
+            },
+            {
+              "value": "BRA",
+              "count": 26
+            },
+            {
+              "value": "ITA",
+              "count": 26
+            },
+            {
+              "value": "BEL",
+              "count": 25
+            }
+          ]
+        }
+      },
+      "row_cleanup_note": "Dropped 3720 all-null rows."
+    },
+    {
+      "table_id": "historical_abecklas.WorldCupPlayers",
+      "source_dataset": "abecklas/fifa-world-cup",
+      "source_file": "data/raw/abecklas_fifa-world-cup/WorldCupPlayers.csv",
+      "clean_file_csv": "data/clean/historical_abecklas__WorldCupPlayers.csv",
+      "clean_file_parquet": "data/clean/historical_abecklas__WorldCupPlayers.parquet",
+      "rows_raw": 37784,
+      "rows_clean": 37784,
+      "columns_raw": [
+        "RoundID",
+        "MatchID",
+        "Team Initials",
+        "Coach Name",
+        "Line-up",
+        "Shirt Number",
+        "Player Name",
+        "Position",
+        "Event"
+      ],
+      "columns_clean": [
+        "roundid",
+        "matchid",
+        "team_initials",
+        "coach_name",
+        "line_up",
+        "shirt_number",
+        "player_name",
+        "position",
+        "event"
+      ],
+      "grain": "One historical player lineup row per match/team/player.",
+      "data_class": "post-match historical lineup/event annotations",
+      "recommended_role": "Historical starters/substitutes/positions and terse event-code analysis.",
+      "candidate_key": [
+        "roundid",
+        "matchid",
+        "team_initials",
+        "player_name"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "roundid",
+          "matchid",
+          "team_initials",
+          "player_name"
+        ],
+        "unique": false,
+        "duplicate_rows": 1510,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "roundid": {
+          "dtype": "int64",
+          "non_null": 37784,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 101,
+          "sample_values": [
+            "201",
+            "202",
+            "405",
+            "204",
+            "418"
+          ],
+          "min": 201.0,
+          "max": 97410600.0,
+          "mean": 11056474.446
+        },
+        "matchid": {
+          "dtype": "int64",
+          "non_null": 37784,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 836,
+          "sample_values": [
+            "1096",
+            "1090",
+            "1093",
+            "1098",
+            "1085"
+          ],
+          "min": 25.0,
+          "max": 300186515.0,
+          "mean": 63622329.5712
+        },
+        "team_initials": {
+          "dtype": "str",
+          "non_null": 37784,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 82,
+          "sample_values": [
+            "FRA",
+            "MEX",
+            "USA",
+            "BEL",
+            "YUG"
+          ],
+          "top_values": [
+            {
+              "value": "BRA",
+              "count": 2403
+            },
+            {
+              "value": "ITA",
+              "count": 1843
+            },
+            {
+              "value": "ARG",
+              "count": 1807
+            },
+            {
+              "value": "ENG",
+              "count": 1378
+            },
+            {
+              "value": "FRG",
+              "count": 1364
+            },
+            {
+              "value": "FRA",
+              "count": 1344
+            },
+            {
+              "value": "ESP",
+              "count": 1317
+            },
+            {
+              "value": "NED",
+              "count": 1210
+            }
+          ]
+        },
+        "coach_name": {
+          "dtype": "str",
+          "non_null": 37784,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 335,
+          "sample_values": [
+            "CAUDRON Raoul (FRA)",
+            "LUQUE Juan (MEX)",
+            "MILLAR Bob (USA)",
+            "GOETINCK Hector (BEL)",
+            "SIMONOVIC Bosko (YUG)"
+          ],
+          "top_values": [
+            {
+              "value": "SCOLARI Luiz Felipe (BRA)",
+              "count": 575
+            },
+            {
+              "value": "SCHOEN Helmut (FRG)",
+              "count": 550
+            },
+            {
+              "value": "PARREIRA Carlos Alberto (BRA)",
+              "count": 514
+            },
+            {
+              "value": "MILUTINOVIC Bora (YUG)",
+              "count": 443
+            },
+            {
+              "value": "ZAGALLO Mario (BRA)",
+              "count": 440
+            },
+            {
+              "value": "LOEW Joachim (GER)",
+              "count": 414
+            },
+            {
+              "value": "HIDDINK Guus (NED)",
+              "count": 407
+            },
+            {
+              "value": "HERBERGER Sepp (FRG)",
+              "count": 396
+            }
+          ]
+        },
+        "line_up": {
+          "dtype": "str",
+          "non_null": 37784,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 2,
+          "sample_values": [
+            "S",
+            "N"
+          ],
+          "top_values": [
+            {
+              "value": "N",
+              "count": 19040
+            },
+            {
+              "value": "S",
+              "count": 18744
+            }
+          ]
+        },
+        "shirt_number": {
+          "dtype": "int64",
+          "non_null": 37784,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 24,
+          "sample_values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "min": 0.0,
+          "max": 23.0,
+          "mean": 10.726
+        },
+        "player_name": {
+          "dtype": "str",
+          "non_null": 37784,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 7638,
+          "sample_values": [
+            "Alex THEPOT",
+            "Oscar BONFIGLIO",
+            "Marcel LANGILLER",
+            "Juan CARRENO",
+            "Ernest LIBERATI"
+          ],
+          "top_values": [
+            {
+              "value": "RONALDO",
+              "count": 33
+            },
+            {
+              "value": "KLOSE",
+              "count": 32
+            },
+            {
+              "value": "OSCAR",
+              "count": 28
+            },
+            {
+              "value": "M�LLER",
+              "count": 28
+            },
+            {
+              "value": "JULIO CESAR",
+              "count": 26
+            },
+            {
+              "value": "CAFU",
+              "count": 26
+            },
+            {
+              "value": "DIDA",
+              "count": 25
+            },
+            {
+              "value": "Sepp MAIER",
+              "count": 25
+            }
+          ]
+        },
+        "position": {
+          "dtype": "str",
+          "non_null": 4143,
+          "nulls": 33641,
+          "null_pct": 89.04,
+          "distinct": 3,
+          "sample_values": [
+            "GK",
+            "C",
+            "GKC"
+          ],
+          "top_values": [
+            {
+              "value": "GK",
+              "count": 2441
+            },
+            {
+              "value": "C",
+              "count": 1510
+            },
+            {
+              "value": "GKC",
+              "count": 192
+            }
+          ]
+        },
+        "event": {
+          "dtype": "str",
+          "non_null": 9069,
+          "nulls": 28715,
+          "null_pct": 76.0,
+          "distinct": 1893,
+          "sample_values": [
+            "G40'",
+            "G70'",
+            "G43' G87'",
+            "G19'",
+            "G45'"
+          ],
+          "top_values": [
+            {
+              "value": "OH46'",
+              "count": 247
+            },
+            {
+              "value": "IH46'",
+              "count": 206
+            },
+            {
+              "value": "Y1'",
+              "count": 87
+            },
+            {
+              "value": "I77'",
+              "count": 78
+            },
+            {
+              "value": "I78'",
+              "count": 78
+            },
+            {
+              "value": "I73'",
+              "count": 77
+            },
+            {
+              "value": "I72'",
+              "count": 77
+            },
+            {
+              "value": "O75'",
+              "count": 73
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": "historical_abecklas.WorldCups",
+      "source_dataset": "abecklas/fifa-world-cup",
+      "source_file": "data/raw/abecklas_fifa-world-cup/WorldCups.csv",
+      "clean_file_csv": "data/clean/historical_abecklas__WorldCups.csv",
+      "clean_file_parquet": "data/clean/historical_abecklas__WorldCups.parquet",
+      "rows_raw": 20,
+      "rows_clean": 20,
+      "columns_raw": [
+        "Year",
+        "Country",
+        "Winner",
+        "Runners-Up",
+        "Third",
+        "Fourth",
+        "GoalsScored",
+        "QualifiedTeams",
+        "MatchesPlayed",
+        "Attendance"
+      ],
+      "columns_clean": [
+        "year",
+        "country",
+        "winner",
+        "runners_up",
+        "third",
+        "fourth",
+        "goalsscored",
+        "qualifiedteams",
+        "matchesplayed",
+        "attendance"
+      ],
+      "grain": "One World Cup tournament summary.",
+      "data_class": "historical tournament summary",
+      "recommended_role": "Tournament-level winners, placements, goals, teams, matches and attendance through 2014.",
+      "candidate_key": [
+        "year"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "year"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "year": {
+          "dtype": "int64",
+          "non_null": 20,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 20,
+          "sample_values": [
+            "1930",
+            "1934",
+            "1938",
+            "1950",
+            "1954"
+          ],
+          "min": 1930.0,
+          "max": 2014.0,
+          "mean": 1974.8
+        },
+        "country": {
+          "dtype": "str",
+          "non_null": 20,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 15,
+          "sample_values": [
+            "Uruguay",
+            "Italy",
+            "France",
+            "Brazil",
+            "Switzerland"
+          ],
+          "top_values": [
+            {
+              "value": "Italy",
+              "count": 2
+            },
+            {
+              "value": "France",
+              "count": 2
+            },
+            {
+              "value": "Brazil",
+              "count": 2
+            },
+            {
+              "value": "Mexico",
+              "count": 2
+            },
+            {
+              "value": "Germany",
+              "count": 2
+            },
+            {
+              "value": "Uruguay",
+              "count": 1
+            },
+            {
+              "value": "Switzerland",
+              "count": 1
+            },
+            {
+              "value": "Sweden",
+              "count": 1
+            }
+          ]
+        },
+        "winner": {
+          "dtype": "str",
+          "non_null": 20,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 9,
+          "sample_values": [
+            "Uruguay",
+            "Italy",
+            "Germany FR",
+            "Brazil",
+            "England"
+          ],
+          "top_values": [
+            {
+              "value": "Brazil",
+              "count": 5
+            },
+            {
+              "value": "Italy",
+              "count": 4
+            },
+            {
+              "value": "Germany FR",
+              "count": 3
+            },
+            {
+              "value": "Uruguay",
+              "count": 2
+            },
+            {
+              "value": "Argentina",
+              "count": 2
+            },
+            {
+              "value": "England",
+              "count": 1
+            },
+            {
+              "value": "France",
+              "count": 1
+            },
+            {
+              "value": "Spain",
+              "count": 1
+            }
+          ]
+        },
+        "runners_up": {
+          "dtype": "str",
+          "non_null": 20,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 10,
+          "sample_values": [
+            "Argentina",
+            "Czechoslovakia",
+            "Hungary",
+            "Brazil",
+            "Sweden"
+          ],
+          "top_values": [
+            {
+              "value": "Argentina",
+              "count": 3
+            },
+            {
+              "value": "Germany FR",
+              "count": 3
+            },
+            {
+              "value": "Netherlands",
+              "count": 3
+            },
+            {
+              "value": "Czechoslovakia",
+              "count": 2
+            },
+            {
+              "value": "Hungary",
+              "count": 2
+            },
+            {
+              "value": "Brazil",
+              "count": 2
+            },
+            {
+              "value": "Italy",
+              "count": 2
+            },
+            {
+              "value": "Sweden",
+              "count": 1
+            }
+          ]
+        },
+        "third": {
+          "dtype": "str",
+          "non_null": 20,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 14,
+          "sample_values": [
+            "USA",
+            "Germany",
+            "Brazil",
+            "Sweden",
+            "Austria"
+          ],
+          "top_values": [
+            {
+              "value": "Germany",
+              "count": 3
+            },
+            {
+              "value": "Brazil",
+              "count": 2
+            },
+            {
+              "value": "Sweden",
+              "count": 2
+            },
+            {
+              "value": "France",
+              "count": 2
+            },
+            {
+              "value": "Poland",
+              "count": 2
+            },
+            {
+              "value": "USA",
+              "count": 1
+            },
+            {
+              "value": "Austria",
+              "count": 1
+            },
+            {
+              "value": "Chile",
+              "count": 1
+            }
+          ]
+        },
+        "fourth": {
+          "dtype": "str",
+          "non_null": 20,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "Yugoslavia",
+            "Austria",
+            "Sweden",
+            "Spain",
+            "Uruguay"
+          ],
+          "top_values": [
+            {
+              "value": "Uruguay",
+              "count": 3
+            },
+            {
+              "value": "Yugoslavia",
+              "count": 2
+            },
+            {
+              "value": "Brazil",
+              "count": 2
+            },
+            {
+              "value": "Austria",
+              "count": 1
+            },
+            {
+              "value": "Sweden",
+              "count": 1
+            },
+            {
+              "value": "Spain",
+              "count": 1
+            },
+            {
+              "value": "Germany FR",
+              "count": 1
+            },
+            {
+              "value": "Soviet Union",
+              "count": 1
+            }
+          ]
+        },
+        "goalsscored": {
+          "dtype": "int64",
+          "non_null": 20,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 17,
+          "sample_values": [
+            "70",
+            "84",
+            "88",
+            "140",
+            "126"
+          ],
+          "min": 70.0,
+          "max": 171.0,
+          "mean": 118.95
+        },
+        "qualifiedteams": {
+          "dtype": "int64",
+          "non_null": 20,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 5,
+          "sample_values": [
+            "13",
+            "16",
+            "15",
+            "24",
+            "32"
+          ],
+          "min": 13.0,
+          "max": 32.0,
+          "mean": 21.25
+        },
+        "matchesplayed": {
+          "dtype": "int64",
+          "non_null": 20,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 9,
+          "sample_values": [
+            "18",
+            "17",
+            "22",
+            "26",
+            "35"
+          ],
+          "min": 17.0,
+          "max": 64.0,
+          "mean": 41.8
+        },
+        "attendance": {
+          "dtype": "str",
+          "non_null": 20,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 20,
+          "sample_values": [
+            "590.549",
+            "363.000",
+            "375.700",
+            "1.045.246",
+            "768.607"
+          ],
+          "top_values": [
+            {
+              "value": "590.549",
+              "count": 1
+            },
+            {
+              "value": "363.000",
+              "count": 1
+            },
+            {
+              "value": "375.700",
+              "count": 1
+            },
+            {
+              "value": "1.045.246",
+              "count": 1
+            },
+            {
+              "value": "768.607",
+              "count": 1
+            },
+            {
+              "value": "819.810",
+              "count": 1
+            },
+            {
+              "value": "893.172",
+              "count": 1
+            },
+            {
+              "value": "1.563.135",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": "historical_evangower.wcmatches",
+      "source_dataset": "evangower/fifa-world-cup",
+      "source_file": "data/raw/evangower_fifa-world-cup/wcmatches.csv",
+      "clean_file_csv": "data/clean/historical_evangower__wcmatches.csv",
+      "clean_file_parquet": "data/clean/historical_evangower__wcmatches.parquet",
+      "rows_raw": 900,
+      "rows_clean": 900,
+      "columns_raw": [
+        "year",
+        "country",
+        "city",
+        "stage",
+        "home_team",
+        "away_team",
+        "home_score",
+        "away_score",
+        "outcome",
+        "win_conditions",
+        "winning_team",
+        "losing_team",
+        "date",
+        "month",
+        "dayofweek"
+      ],
+      "columns_clean": [
+        "year",
+        "country",
+        "city",
+        "stage",
+        "home_team",
+        "away_team",
+        "home_score",
+        "away_score",
+        "outcome",
+        "win_conditions",
+        "winning_team",
+        "losing_team",
+        "date",
+        "month",
+        "dayofweek"
+      ],
+      "grain": "One historical World Cup match.",
+      "data_class": "post-match historical match data",
+      "recommended_role": "Preferred clean historical match-level table for 1930-2018 result/outcome analyses.",
+      "candidate_key": [
+        "year",
+        "home_team",
+        "away_team",
+        "date",
+        "stage"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "year",
+          "home_team",
+          "away_team",
+          "date",
+          "stage"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "year": {
+          "dtype": "int64",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 21,
+          "sample_values": [
+            "1930",
+            "1934",
+            "1938",
+            "1950",
+            "1954"
+          ],
+          "min": 1930.0,
+          "max": 2018.0,
+          "mean": 1986.9156
+        },
+        "country": {
+          "dtype": "str",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 17,
+          "sample_values": [
+            "Uruguay",
+            "Italy",
+            "France",
+            "Brazil",
+            "Switzerland"
+          ],
+          "top_values": [
+            {
+              "value": "Germany",
+              "count": 102
+            },
+            {
+              "value": "Brazil",
+              "count": 86
+            },
+            {
+              "value": "Mexico",
+              "count": 84
+            },
+            {
+              "value": "France",
+              "count": 82
+            },
+            {
+              "value": "Italy",
+              "count": 69
+            },
+            {
+              "value": "South Africa",
+              "count": 64
+            },
+            {
+              "value": "Russia",
+              "count": 64
+            },
+            {
+              "value": "Spain",
+              "count": 52
+            }
+          ]
+        },
+        "city": {
+          "dtype": "str",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 161,
+          "sample_values": [
+            "Montevideo",
+            "Bologna",
+            "Turin",
+            "Florence",
+            "Genoa"
+          ],
+          "top_values": [
+            {
+              "value": "Mexico City",
+              "count": 23
+            },
+            {
+              "value": "Montevideo",
+              "count": 18
+            },
+            {
+              "value": "Guadalajara",
+              "count": 17
+            },
+            {
+              "value": "Rio de Janeiro",
+              "count": 15
+            },
+            {
+              "value": "Johannesburg",
+              "count": 15
+            },
+            {
+              "value": "São Paulo",
+              "count": 12
+            },
+            {
+              "value": "Buenos Aires",
+              "count": 12
+            },
+            {
+              "value": "Moscow",
+              "count": 12
+            }
+          ]
+        },
+        "stage": {
+          "dtype": "str",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 20,
+          "sample_values": [
+            "Group 1",
+            "Group 4",
+            "Group 2",
+            "Group 3",
+            "Semifinals"
+          ],
+          "top_values": [
+            {
+              "value": "Round of 16",
+              "count": 89
+            },
+            {
+              "value": "Group A",
+              "count": 69
+            },
+            {
+              "value": "Group B",
+              "count": 69
+            },
+            {
+              "value": "Quarterfinals",
+              "count": 66
+            },
+            {
+              "value": "Group 1",
+              "count": 59
+            },
+            {
+              "value": "Group D",
+              "count": 57
+            },
+            {
+              "value": "Group C",
+              "count": 57
+            },
+            {
+              "value": "Group 2",
+              "count": 56
+            }
+          ]
+        },
+        "home_team": {
+          "dtype": "str",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 81,
+          "sample_values": [
+            "France",
+            "Belgium",
+            "Brazil",
+            "Peru",
+            "Argentina"
+          ],
+          "top_values": [
+            {
+              "value": "Brazil",
+              "count": 84
+            },
+            {
+              "value": "Argentina",
+              "count": 60
+            },
+            {
+              "value": "Italy",
+              "count": 49
+            },
+            {
+              "value": "West Germany",
+              "count": 43
+            },
+            {
+              "value": "France",
+              "count": 40
+            },
+            {
+              "value": "England",
+              "count": 36
+            },
+            {
+              "value": "Germany",
+              "count": 34
+            },
+            {
+              "value": "Spain",
+              "count": 30
+            }
+          ]
+        },
+        "away_team": {
+          "dtype": "str",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 82,
+          "sample_values": [
+            "Mexico",
+            "United States",
+            "Yugoslavia",
+            "Romania",
+            "France"
+          ],
+          "top_values": [
+            {
+              "value": "Uruguay",
+              "count": 37
+            },
+            {
+              "value": "Italy",
+              "count": 34
+            },
+            {
+              "value": "Spain",
+              "count": 33
+            },
+            {
+              "value": "England",
+              "count": 33
+            },
+            {
+              "value": "Mexico",
+              "count": 31
+            },
+            {
+              "value": "Yugoslavia",
+              "count": 28
+            },
+            {
+              "value": "France",
+              "count": 26
+            },
+            {
+              "value": "Sweden",
+              "count": 26
+            }
+          ]
+        },
+        "home_score": {
+          "dtype": "int64",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 11,
+          "sample_values": [
+            "4",
+            "0",
+            "1",
+            "3",
+            "6"
+          ],
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 1.5689
+        },
+        "away_score": {
+          "dtype": "int64",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 9,
+          "sample_values": [
+            "1",
+            "3",
+            "2",
+            "0",
+            "4"
+          ],
+          "min": 0.0,
+          "max": 8.0,
+          "mean": 1.2622
+        },
+        "outcome": {
+          "dtype": "str",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 3,
+          "sample_values": [
+            "H",
+            "A",
+            "D"
+          ],
+          "top_values": [
+            {
+              "value": "H",
+              "count": 429
+            },
+            {
+              "value": "A",
+              "count": 302
+            },
+            {
+              "value": "D",
+              "count": 169
+            }
+          ]
+        },
+        "win_conditions": {
+          "dtype": "str",
+          "non_null": 62,
+          "nulls": 838,
+          "null_pct": 93.11,
+          "distinct": 48,
+          "sample_values": [
+            "Austria won in AET",
+            "Italy won in AET",
+            "Brazil won in AET",
+            "Czechoslovakia won in AET",
+            "Hungary won in AET"
+          ],
+          "top_values": [
+            {
+              "value": "Italy won in AET",
+              "count": 5
+            },
+            {
+              "value": "England won in AET",
+              "count": 3
+            },
+            {
+              "value": "Argentina won in AET",
+              "count": 3
+            },
+            {
+              "value": "Belgium won in AET",
+              "count": 2
+            },
+            {
+              "value": "France won in penalties (4 - 3)",
+              "count": 2
+            },
+            {
+              "value": "France won in AET",
+              "count": 2
+            },
+            {
+              "value": "Argentina won in penalties (4 - 3)",
+              "count": 2
+            },
+            {
+              "value": "Brazil won in penalties (3 - 2)",
+              "count": 2
+            }
+          ]
+        },
+        "winning_team": {
+          "dtype": "str",
+          "non_null": 731,
+          "nulls": 169,
+          "null_pct": 18.78,
+          "distinct": 66,
+          "sample_values": [
+            "France",
+            "United States",
+            "Yugoslavia",
+            "Romania",
+            "Argentina"
+          ],
+          "top_values": [
+            {
+              "value": "Brazil",
+              "count": 76
+            },
+            {
+              "value": "Argentina",
+              "count": 47
+            },
+            {
+              "value": "Italy",
+              "count": 46
+            },
+            {
+              "value": "West Germany",
+              "count": 40
+            },
+            {
+              "value": "France",
+              "count": 36
+            },
+            {
+              "value": "Germany",
+              "count": 31
+            },
+            {
+              "value": "Spain",
+              "count": 31
+            },
+            {
+              "value": "England",
+              "count": 30
+            }
+          ]
+        },
+        "losing_team": {
+          "dtype": "str",
+          "non_null": 731,
+          "nulls": 169,
+          "null_pct": 18.78,
+          "distinct": 85,
+          "sample_values": [
+            "Mexico",
+            "Belgium",
+            "Brazil",
+            "Peru",
+            "France"
+          ],
+          "top_values": [
+            {
+              "value": "Mexico",
+              "count": 29
+            },
+            {
+              "value": "Argentina",
+              "count": 24
+            },
+            {
+              "value": "England",
+              "count": 22
+            },
+            {
+              "value": "France",
+              "count": 21
+            },
+            {
+              "value": "Spain",
+              "count": 21
+            },
+            {
+              "value": "Italy",
+              "count": 20
+            },
+            {
+              "value": "Uruguay",
+              "count": 20
+            },
+            {
+              "value": "Belgium",
+              "count": 19
+            }
+          ]
+        },
+        "date": {
+          "dtype": "str",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 355,
+          "sample_values": [
+            "1930-07-13",
+            "1930-07-14",
+            "1930-07-15",
+            "1930-07-16",
+            "1930-07-17"
+          ],
+          "top_values": [
+            {
+              "value": "1934-05-27",
+              "count": 8
+            },
+            {
+              "value": "1958-06-08",
+              "count": 8
+            },
+            {
+              "value": "1958-06-15",
+              "count": 8
+            },
+            {
+              "value": "1958-06-11",
+              "count": 7
+            },
+            {
+              "value": "1938-06-05",
+              "count": 6
+            },
+            {
+              "value": "1950-07-02",
+              "count": 5
+            },
+            {
+              "value": "1934-05-31",
+              "count": 4
+            },
+            {
+              "value": "1938-06-12",
+              "count": 4
+            }
+          ]
+        },
+        "month": {
+          "dtype": "str",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 3,
+          "sample_values": [
+            "Jul",
+            "May",
+            "Jun"
+          ],
+          "top_values": [
+            {
+              "value": "Jun",
+              "count": 727
+            },
+            {
+              "value": "Jul",
+              "count": 150
+            },
+            {
+              "value": "May",
+              "count": 23
+            }
+          ]
+        },
+        "dayofweek": {
+          "dtype": "str",
+          "non_null": 900,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 7,
+          "sample_values": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "top_values": [
+            {
+              "value": "Sunday",
+              "count": 196
+            },
+            {
+              "value": "Saturday",
+              "count": 152
+            },
+            {
+              "value": "Wednesday",
+              "count": 148
+            },
+            {
+              "value": "Tuesday",
+              "count": 119
+            },
+            {
+              "value": "Thursday",
+              "count": 111
+            },
+            {
+              "value": "Friday",
+              "count": 92
+            },
+            {
+              "value": "Monday",
+              "count": 82
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": "historical_evangower.worldcups",
+      "source_dataset": "evangower/fifa-world-cup",
+      "source_file": "data/raw/evangower_fifa-world-cup/worldcups.csv",
+      "clean_file_csv": "data/clean/historical_evangower__worldcups.csv",
+      "clean_file_parquet": "data/clean/historical_evangower__worldcups.parquet",
+      "rows_raw": 21,
+      "rows_clean": 21,
+      "columns_raw": [
+        "year",
+        "host",
+        "winner",
+        "second",
+        "third",
+        "fourth",
+        "goals_scored",
+        "teams",
+        "games",
+        "attendance"
+      ],
+      "columns_clean": [
+        "year",
+        "host",
+        "winner",
+        "second",
+        "third",
+        "fourth",
+        "goals_scored",
+        "teams",
+        "games",
+        "attendance"
+      ],
+      "grain": "One World Cup tournament summary.",
+      "data_class": "historical tournament summary",
+      "recommended_role": "Preferred clean tournament-level summary through 2018 in downloaded files.",
+      "candidate_key": [
+        "year"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "year"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "year": {
+          "dtype": "int64",
+          "non_null": 21,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 21,
+          "sample_values": [
+            "1930",
+            "1934",
+            "1938",
+            "1950",
+            "1954"
+          ],
+          "min": 1930.0,
+          "max": 2018.0,
+          "mean": 1976.8571
+        },
+        "host": {
+          "dtype": "str",
+          "non_null": 21,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "Uruguay",
+            "Italy",
+            "France",
+            "Brazil",
+            "Switzerland"
+          ],
+          "top_values": [
+            {
+              "value": "Italy",
+              "count": 2
+            },
+            {
+              "value": "France",
+              "count": 2
+            },
+            {
+              "value": "Brazil",
+              "count": 2
+            },
+            {
+              "value": "Mexico",
+              "count": 2
+            },
+            {
+              "value": "Germany",
+              "count": 2
+            },
+            {
+              "value": "Uruguay",
+              "count": 1
+            },
+            {
+              "value": "Switzerland",
+              "count": 1
+            },
+            {
+              "value": "Sweden",
+              "count": 1
+            }
+          ]
+        },
+        "winner": {
+          "dtype": "str",
+          "non_null": 21,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 9,
+          "sample_values": [
+            "Uruguay",
+            "Italy",
+            "West Germany",
+            "Brazil",
+            "England"
+          ],
+          "top_values": [
+            {
+              "value": "Brazil",
+              "count": 5
+            },
+            {
+              "value": "Italy",
+              "count": 4
+            },
+            {
+              "value": "West Germany",
+              "count": 3
+            },
+            {
+              "value": "Uruguay",
+              "count": 2
+            },
+            {
+              "value": "Argentina",
+              "count": 2
+            },
+            {
+              "value": "France",
+              "count": 2
+            },
+            {
+              "value": "England",
+              "count": 1
+            },
+            {
+              "value": "Spain",
+              "count": 1
+            }
+          ]
+        },
+        "second": {
+          "dtype": "str",
+          "non_null": 21,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 11,
+          "sample_values": [
+            "Argentina",
+            "Czechoslovakia",
+            "Hungary",
+            "Brazil",
+            "Sweden"
+          ],
+          "top_values": [
+            {
+              "value": "Argentina",
+              "count": 3
+            },
+            {
+              "value": "West Germany",
+              "count": 3
+            },
+            {
+              "value": "Netherlands",
+              "count": 3
+            },
+            {
+              "value": "Czechoslovakia",
+              "count": 2
+            },
+            {
+              "value": "Hungary",
+              "count": 2
+            },
+            {
+              "value": "Brazil",
+              "count": 2
+            },
+            {
+              "value": "Italy",
+              "count": 2
+            },
+            {
+              "value": "Sweden",
+              "count": 1
+            }
+          ]
+        },
+        "third": {
+          "dtype": "str",
+          "non_null": 21,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 15,
+          "sample_values": [
+            "USA",
+            "Germany",
+            "Brazil",
+            "Sweden",
+            "Austria"
+          ],
+          "top_values": [
+            {
+              "value": "Germany",
+              "count": 3
+            },
+            {
+              "value": "Brazil",
+              "count": 2
+            },
+            {
+              "value": "Sweden",
+              "count": 2
+            },
+            {
+              "value": "France",
+              "count": 2
+            },
+            {
+              "value": "Poland",
+              "count": 2
+            },
+            {
+              "value": "USA",
+              "count": 1
+            },
+            {
+              "value": "Austria",
+              "count": 1
+            },
+            {
+              "value": "Chile",
+              "count": 1
+            }
+          ]
+        },
+        "fourth": {
+          "dtype": "str",
+          "non_null": 21,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "Yugoslavia",
+            "Austria",
+            "Sweden",
+            "Spain",
+            "Uruguay"
+          ],
+          "top_values": [
+            {
+              "value": "Uruguay",
+              "count": 3
+            },
+            {
+              "value": "Yugoslavia",
+              "count": 2
+            },
+            {
+              "value": "Brazil",
+              "count": 2
+            },
+            {
+              "value": "England",
+              "count": 2
+            },
+            {
+              "value": "Austria",
+              "count": 1
+            },
+            {
+              "value": "Sweden",
+              "count": 1
+            },
+            {
+              "value": "Spain",
+              "count": 1
+            },
+            {
+              "value": "West Germany",
+              "count": 1
+            }
+          ]
+        },
+        "goals_scored": {
+          "dtype": "int64",
+          "non_null": 21,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 18,
+          "sample_values": [
+            "70",
+            "84",
+            "88",
+            "140",
+            "126"
+          ],
+          "min": 70.0,
+          "max": 171.0,
+          "mean": 121.3333
+        },
+        "teams": {
+          "dtype": "int64",
+          "non_null": 21,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 5,
+          "sample_values": [
+            "13",
+            "16",
+            "15",
+            "24",
+            "32"
+          ],
+          "min": 13.0,
+          "max": 32.0,
+          "mean": 21.7619
+        },
+        "games": {
+          "dtype": "int64",
+          "non_null": 21,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 9,
+          "sample_values": [
+            "18",
+            "17",
+            "22",
+            "26",
+            "35"
+          ],
+          "min": 17.0,
+          "max": 64.0,
+          "mean": 42.8571
+        },
+        "attendance": {
+          "dtype": "int64",
+          "non_null": 21,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 21,
+          "sample_values": [
+            "434000",
+            "395000",
+            "483000",
+            "1337000",
+            "943000"
+          ],
+          "min": 395000.0,
+          "max": 3568567.0,
+          "mean": 1898121.5238
+        }
+      }
+    },
+    {
+      "table_id": "2026.match_events",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/match_events.csv",
+      "clean_file_csv": "data/clean/2026__match_events.csv",
+      "clean_file_parquet": "data/clean/2026__match_events.parquet",
+      "rows_raw": 694,
+      "rows_clean": 694,
+      "columns_raw": [
+        "event_id",
+        "match_id",
+        "minute",
+        "event_type",
+        "team_id",
+        "player_id"
+      ],
+      "columns_clean": [
+        "event_id",
+        "match_id",
+        "minute",
+        "event_type",
+        "team_id",
+        "player_id"
+      ],
+      "grain": "One recorded event per match minute/player/team in completed 2026 matches.",
+      "data_class": "post-match event data",
+      "recommended_role": "Goal, assist, card and VAR event mining; join match_id/team_id/player_id.",
+      "candidate_key": [
+        "event_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "event_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "event_id": {
+          "dtype": "int64",
+          "non_null": 694,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 694,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 694.0,
+          "mean": 347.5
+        },
+        "match_id": {
+          "dtype": "int64",
+          "non_null": 694,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 88,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 88.0,
+          "mean": 45.0101
+        },
+        "minute": {
+          "dtype": "int64",
+          "non_null": 694,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 97,
+          "sample_values": [
+            "9",
+            "17",
+            "23",
+            "55",
+            "67"
+          ],
+          "min": 2.0,
+          "max": 121.0,
+          "mean": 57.4438
+        },
+        "event_type": {
+          "dtype": "str",
+          "non_null": 694,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 7,
+          "sample_values": [
+            "Goal",
+            "Assist",
+            "Yellow Card",
+            "Red Card",
+            "VAR Review"
+          ],
+          "top_values": [
+            {
+              "value": "Goal",
+              "count": 257
+            },
+            {
+              "value": "Yellow Card",
+              "count": 218
+            },
+            {
+              "value": "Assist",
+              "count": 170
+            },
+            {
+              "value": "Penalty Shootout Goal",
+              "count": 18
+            },
+            {
+              "value": "Penalty Shootout Miss",
+              "count": 12
+            },
+            {
+              "value": "Red Card",
+              "count": 11
+            },
+            {
+              "value": "VAR Review",
+              "count": 8
+            }
+          ]
+        },
+        "team_id": {
+          "dtype": "int64",
+          "non_null": 694,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "1",
+            "2",
+            "4",
+            "3",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 48.0,
+          "mean": 23.9496
+        },
+        "player_id": {
+          "dtype": "int64",
+          "non_null": 694,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 422,
+          "sample_values": [
+            "16",
+            "6",
+            "30",
+            "26",
+            "39"
+          ],
+          "min": 2.0,
+          "max": 1239.0,
+          "mean": 609.9784
+        }
+      }
+    },
+    {
+      "table_id": "2026.match_lineups",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/match_lineups.csv",
+      "clean_file_csv": "data/clean/2026__match_lineups.csv",
+      "clean_file_parquet": "data/clean/2026__match_lineups.parquet",
+      "rows_raw": 4576,
+      "rows_clean": 4576,
+      "columns_raw": [
+        "lineup_id",
+        "match_id",
+        "player_id",
+        "team_id",
+        "is_starting_xi",
+        "tactical_position",
+        "minutes_played"
+      ],
+      "columns_clean": [
+        "lineup_id",
+        "match_id",
+        "player_id",
+        "team_id",
+        "is_starting_xi",
+        "tactical_position",
+        "minutes_played"
+      ],
+      "grain": "One player appearance slot per match/team/player in completed 2026 matches.",
+      "data_class": "post-match lineup data",
+      "recommended_role": "Starting XI, minutes, tactical-position and squad-usage analysis.",
+      "candidate_key": [
+        "lineup_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "lineup_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "lineup_id": {
+          "dtype": "int64",
+          "non_null": 4576,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 4576,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 4576.0,
+          "mean": 2288.5
+        },
+        "match_id": {
+          "dtype": "int64",
+          "non_null": 4576,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 88,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 88.0,
+          "mean": 44.5
+        },
+        "player_id": {
+          "dtype": "int64",
+          "non_null": 4576,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 1248,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 1248.0,
+          "mean": 626.4205
+        },
+        "team_id": {
+          "dtype": "int64",
+          "non_null": 4576,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 48.0,
+          "mean": 24.5739
+        },
+        "is_starting_xi": {
+          "dtype": "int64",
+          "non_null": 4576,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 2,
+          "sample_values": [
+            "1",
+            "0"
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.4231
+        },
+        "tactical_position": {
+          "dtype": "str",
+          "non_null": 4576,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 4,
+          "sample_values": [
+            "GK",
+            "DEF",
+            "MID",
+            "FWD"
+          ],
+          "top_values": [
+            {
+              "value": "DEF",
+              "count": 1537
+            },
+            {
+              "value": "MID",
+              "count": 1355
+            },
+            {
+              "value": "FWD",
+              "count": 1152
+            },
+            {
+              "value": "GK",
+              "count": 532
+            }
+          ]
+        },
+        "minutes_played": {
+          "dtype": "int64",
+          "non_null": 4576,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 99,
+          "sample_values": [
+            "90",
+            "0",
+            "14",
+            "76",
+            "66"
+          ],
+          "min": 0.0,
+          "max": 120.0,
+          "mean": 38.8062
+        }
+      }
+    },
+    {
+      "table_id": "2026.match_team_stats",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/match_team_stats.csv",
+      "clean_file_csv": "data/clean/2026__match_team_stats.csv",
+      "clean_file_parquet": "data/clean/2026__match_team_stats.parquet",
+      "rows_raw": 156,
+      "rows_clean": 156,
+      "columns_raw": [
+        "match_id",
+        "team_id",
+        "possession_pct",
+        "total_shots",
+        "shots_on_target",
+        "corners",
+        "fouls",
+        "offsides",
+        "saves",
+        "player_of_the_match",
+        "data_source",
+        "last_updated"
+      ],
+      "columns_clean": [
+        "match_id",
+        "team_id",
+        "possession_pct",
+        "total_shots",
+        "shots_on_target",
+        "corners",
+        "fouls",
+        "offsides",
+        "saves",
+        "player_of_the_match",
+        "data_source",
+        "last_updated"
+      ],
+      "grain": "One team per match in completed 2026 matches.",
+      "data_class": "post-match team statistics",
+      "recommended_role": "Possession, shots, corners, fouls, offsides, saves and xG-adjacent analysis.",
+      "candidate_key": [
+        "match_id",
+        "team_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "match_id",
+          "team_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "match_id": {
+          "dtype": "int64",
+          "non_null": 156,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 78,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 88.0,
+          "mean": 42.7436
+        },
+        "team_id": {
+          "dtype": "int64",
+          "non_null": 156,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 48.0,
+          "mean": 25.1474
+        },
+        "possession_pct": {
+          "dtype": "float64",
+          "non_null": 152,
+          "nulls": 4,
+          "null_pct": 2.56,
+          "distinct": 52,
+          "sample_values": [
+            "57.0",
+            "43.0",
+            "54.0",
+            "46.0",
+            "52.0"
+          ],
+          "min": 19.0,
+          "max": 76.0,
+          "mean": 48.2961
+        },
+        "total_shots": {
+          "dtype": "float64",
+          "non_null": 152,
+          "nulls": 4,
+          "null_pct": 2.56,
+          "distinct": 30,
+          "sample_values": [
+            "16.0",
+            "3.0",
+            "12.0",
+            "10.0",
+            "13.0"
+          ],
+          "min": 2.0,
+          "max": 33.0,
+          "mean": 12.1776
+        },
+        "shots_on_target": {
+          "dtype": "float64",
+          "non_null": 152,
+          "nulls": 4,
+          "null_pct": 2.56,
+          "distinct": 14,
+          "sample_values": [
+            "4.0",
+            "2.0",
+            "5.0",
+            "3.0",
+            "6.0"
+          ],
+          "min": 0.0,
+          "max": 15.0,
+          "mean": 4.1184
+        },
+        "corners": {
+          "dtype": "float64",
+          "non_null": 150,
+          "nulls": 6,
+          "null_pct": 3.85,
+          "distinct": 16,
+          "sample_values": [
+            "6.0",
+            "3.0",
+            "4.0",
+            "9.0",
+            "1.0"
+          ],
+          "min": 0.0,
+          "max": 19.0,
+          "mean": 4.4533
+        },
+        "fouls": {
+          "dtype": "float64",
+          "non_null": 152,
+          "nulls": 4,
+          "null_pct": 2.56,
+          "distinct": 18,
+          "sample_values": [
+            "11.0",
+            "15.0",
+            "10.0",
+            "13.0",
+            "12.0"
+          ],
+          "min": 1.0,
+          "max": 22.0,
+          "mean": 10.8026
+        },
+        "offsides": {
+          "dtype": "float64",
+          "non_null": 150,
+          "nulls": 6,
+          "null_pct": 3.85,
+          "distinct": 6,
+          "sample_values": [
+            "2.0",
+            "1.0",
+            "3.0",
+            "0.0",
+            "4.0"
+          ],
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 1.6133
+        },
+        "saves": {
+          "dtype": "float64",
+          "non_null": 150,
+          "nulls": 6,
+          "null_pct": 3.85,
+          "distinct": 11,
+          "sample_values": [
+            "1.0",
+            "4.0",
+            "2.0",
+            "3.0",
+            "5.0"
+          ],
+          "min": 0.0,
+          "max": 15.0,
+          "mean": 3.2267
+        },
+        "player_of_the_match": {
+          "dtype": "str",
+          "non_null": 76,
+          "nulls": 80,
+          "null_pct": 51.28,
+          "distinct": 65,
+          "sample_values": [
+            "Julián Andrés Quinones",
+            "Inbeom Hwang",
+            "Ismaël Kenneth Jordan Kone",
+            "Folarin Jolaoluwa Balogun",
+            "Ibrahim Mahmoud Abunada"
+          ],
+          "top_values": [
+            {
+              "value": "José Vozinha",
+              "count": 3
+            },
+            {
+              "value": "Lionel Andrés Messi",
+              "count": 3
+            },
+            {
+              "value": "Julián Andrés Quinones",
+              "count": 2
+            },
+            {
+              "value": "Folarin Jolaoluwa Balogun",
+              "count": 2
+            },
+            {
+              "value": "Erling Braut Haaland",
+              "count": 2
+            },
+            {
+              "value": "Johan Kula Manzambi",
+              "count": 2
+            },
+            {
+              "value": "Mikel Oyarzabal",
+              "count": 2
+            },
+            {
+              "value": "Kylian Mbappe",
+              "count": 2
+            }
+          ]
+        },
+        "data_source": {
+          "dtype": "str",
+          "non_null": 156,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 2,
+          "sample_values": [
+            "fifa.com",
+            "sofascore.com"
+          ],
+          "top_values": [
+            {
+              "value": "fifa.com",
+              "count": 96
+            },
+            {
+              "value": "sofascore.com",
+              "count": 60
+            }
+          ]
+        },
+        "last_updated": {
+          "dtype": "str",
+          "non_null": 156,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 8,
+          "sample_values": [
+            "2026-06-24",
+            "2026-06-25",
+            "2026-06-28",
+            "2026-06-29",
+            "2026-06-30"
+          ],
+          "top_values": [
+            {
+              "value": "2026-06-24",
+              "count": 88
+            },
+            {
+              "value": "2026-06-25",
+              "count": 16
+            },
+            {
+              "value": "2026-06-28",
+              "count": 12
+            },
+            {
+              "value": "2026-06-30",
+              "count": 12
+            },
+            {
+              "value": "2026-06-29",
+              "count": 10
+            },
+            {
+              "value": "2026-07-01",
+              "count": 6
+            },
+            {
+              "value": "2026-07-03",
+              "count": 6
+            },
+            {
+              "value": "2026-07-04",
+              "count": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": "2026.matches",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/matches.csv",
+      "clean_file_csv": "data/clean/2026__matches.csv",
+      "clean_file_parquet": "data/clean/2026__matches.parquet",
+      "rows_raw": 89,
+      "rows_clean": 89,
+      "columns_raw": [
+        "match_id",
+        "date",
+        "kickoff_time_utc",
+        "stage_id",
+        "venue_id",
+        "home_team_id",
+        "away_team_id",
+        "home_score",
+        "away_score",
+        "home_penalty_score",
+        "away_penalty_score",
+        "status",
+        "result_type",
+        "home_xg",
+        "away_xg",
+        "referee_id",
+        "player_of_the_match_id"
+      ],
+      "columns_clean": [
+        "match_id",
+        "date",
+        "kickoff_time_utc",
+        "stage_id",
+        "venue_id",
+        "home_team_id",
+        "away_team_id",
+        "home_score",
+        "away_score",
+        "home_penalty_score",
+        "away_penalty_score",
+        "status",
+        "result_type",
+        "home_xg",
+        "away_xg",
+        "referee_id",
+        "player_of_the_match_id"
+      ],
+      "grain": "One row per scheduled or completed 2026 World Cup match.",
+      "data_class": "post-match facts plus schedule metadata",
+      "recommended_role": "Canonical 2026 match fact table; join by *_team_id, venue_id, stage_id, referee_id.",
+      "candidate_key": [
+        "match_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "match_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "match_id": {
+          "dtype": "int64",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 89,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 89.0,
+          "mean": 45.0
+        },
+        "date": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 24,
+          "sample_values": [
+            "2026-06-11",
+            "2026-06-12",
+            "2026-06-13",
+            "2026-06-14",
+            "2026-06-15"
+          ],
+          "top_values": [
+            {
+              "value": "2026-06-26",
+              "count": 6
+            },
+            {
+              "value": "2026-06-27",
+              "count": 6
+            },
+            {
+              "value": "2026-06-13",
+              "count": 4
+            },
+            {
+              "value": "2026-06-14",
+              "count": 4
+            },
+            {
+              "value": "2026-06-15",
+              "count": 4
+            },
+            {
+              "value": "2026-06-16",
+              "count": 4
+            },
+            {
+              "value": "2026-06-17",
+              "count": 4
+            },
+            {
+              "value": "2026-06-18",
+              "count": 4
+            }
+          ]
+        },
+        "kickoff_time_utc": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 19,
+          "sample_values": [
+            "19:00",
+            "23:00",
+            "15:00",
+            "18:00",
+            "21:00"
+          ],
+          "top_values": [
+            {
+              "value": "18:00",
+              "count": 23
+            },
+            {
+              "value": "22:00",
+              "count": 13
+            },
+            {
+              "value": "15:00",
+              "count": 11
+            },
+            {
+              "value": "21:00",
+              "count": 11
+            },
+            {
+              "value": "23:59",
+              "count": 11
+            },
+            {
+              "value": "23:00",
+              "count": 5
+            },
+            {
+              "value": "19:00",
+              "count": 2
+            },
+            {
+              "value": "07:00",
+              "count": 2
+            }
+          ]
+        },
+        "stage_id": {
+          "dtype": "int64",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 3,
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "min": 1.0,
+          "max": 3.0,
+          "mean": 1.2022
+        },
+        "venue_id": {
+          "dtype": "int64",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "1",
+            "7",
+            "6",
+            "3",
+            "10"
+          ],
+          "min": 1.0,
+          "max": 16.0,
+          "mean": 8.4719
+        },
+        "home_team_id": {
+          "dtype": "int64",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "1",
+            "3",
+            "5",
+            "13",
+            "7"
+          ],
+          "min": 1.0,
+          "max": 48.0,
+          "mean": 23.9101
+        },
+        "away_team_id": {
+          "dtype": "int64",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "2",
+            "4",
+            "6",
+            "14",
+            "8"
+          ],
+          "min": 1.0,
+          "max": 48.0,
+          "mean": 24.8989
+        },
+        "home_score": {
+          "dtype": "float64",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 8,
+          "sample_values": [
+            "2.0",
+            "1.0",
+            "4.0",
+            "0.0",
+            "7.0"
+          ],
+          "min": 0.0,
+          "max": 7.0,
+          "mean": 1.7955
+        },
+        "away_score": {
+          "dtype": "float64",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 6,
+          "sample_values": [
+            "0.0",
+            "1.0",
+            "2.0",
+            "4.0",
+            "3.0"
+          ],
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 1.125
+        },
+        "home_penalty_score": {
+          "dtype": "float64",
+          "non_null": 3,
+          "nulls": 86,
+          "null_pct": 96.63,
+          "distinct": 2,
+          "sample_values": [
+            "3.0",
+            "2.0"
+          ],
+          "min": 2.0,
+          "max": 3.0,
+          "mean": 2.3333
+        },
+        "away_penalty_score": {
+          "dtype": "float64",
+          "non_null": 3,
+          "nulls": 86,
+          "null_pct": 96.63,
+          "distinct": 2,
+          "sample_values": [
+            "4.0",
+            "3.0"
+          ],
+          "min": 3.0,
+          "max": 4.0,
+          "mean": 3.6667
+        },
+        "status": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 2,
+          "sample_values": [
+            "Completed",
+            "Scheduled"
+          ],
+          "top_values": [
+            {
+              "value": "Completed",
+              "count": 88
+            },
+            {
+              "value": "Scheduled",
+              "count": 1
+            }
+          ]
+        },
+        "result_type": {
+          "dtype": "str",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 3,
+          "sample_values": [
+            "Regular",
+            "Penalties",
+            "AET"
+          ],
+          "top_values": [
+            {
+              "value": "Regular",
+              "count": 83
+            },
+            {
+              "value": "Penalties",
+              "count": 3
+            },
+            {
+              "value": "AET",
+              "count": 2
+            }
+          ]
+        },
+        "home_xg": {
+          "dtype": "float64",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 69,
+          "sample_values": [
+            "1.84",
+            "1.45",
+            "1.35",
+            "2.76",
+            "0.78"
+          ],
+          "min": 0.13,
+          "max": 4.82,
+          "mean": 1.5728
+        },
+        "away_xg": {
+          "dtype": "float64",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 67,
+          "sample_values": [
+            "0.52",
+            "1.12",
+            "0.98",
+            "0.88",
+            "1.54"
+          ],
+          "min": 0.08,
+          "max": 3.58,
+          "mean": 1.0722
+        },
+        "referee_id": {
+          "dtype": "int64",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 28,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 28.0,
+          "mean": 9.9438
+        },
+        "player_of_the_match_id": {
+          "dtype": "float64",
+          "non_null": 86,
+          "nulls": 3,
+          "null_pct": 3.37,
+          "distinct": 71,
+          "sample_values": [
+            "16.0",
+            "58.0",
+            "112.0",
+            "332.0",
+            "157.0"
+          ],
+          "min": 7.0,
+          "max": 1207.0,
+          "mean": 595.2791
+        }
+      }
+    },
+    {
+      "table_id": "2026.matches_detailed",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/matches_detailed.csv",
+      "clean_file_csv": "data/clean/2026__matches_detailed.csv",
+      "clean_file_parquet": "data/clean/2026__matches_detailed.parquet",
+      "rows_raw": 89,
+      "rows_clean": 89,
+      "columns_raw": [
+        "match_id",
+        "date",
+        "kickoff_time_utc",
+        "stage_name",
+        "stadium_name",
+        "city",
+        "country",
+        "home_team_name",
+        "home_fifa_code",
+        "away_team_name",
+        "away_fifa_code",
+        "home_score",
+        "away_score",
+        "home_penalty_score",
+        "away_penalty_score",
+        "status",
+        "result_type",
+        "home_xg",
+        "away_xg",
+        "home_goalkeeper",
+        "away_goalkeeper",
+        "player_of_the_match_name",
+        "referee_name"
+      ],
+      "columns_clean": [
+        "match_id",
+        "date",
+        "kickoff_time_utc",
+        "stage_name",
+        "stadium_name",
+        "city",
+        "country",
+        "home_team_name",
+        "home_fifa_code",
+        "away_team_name",
+        "away_fifa_code",
+        "home_score",
+        "away_score",
+        "home_penalty_score",
+        "away_penalty_score",
+        "status",
+        "result_type",
+        "home_xg",
+        "away_xg",
+        "home_goalkeeper",
+        "away_goalkeeper",
+        "player_of_the_match_name",
+        "referee_name"
+      ],
+      "grain": "One denormalized row per 2026 World Cup match.",
+      "data_class": "post-match denormalized convenience table",
+      "recommended_role": "Human-readable convenience table; prefer normalized tables for joins.",
+      "candidate_key": [
+        "match_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "match_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "match_id": {
+          "dtype": "int64",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 89,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 89.0,
+          "mean": 45.0
+        },
+        "date": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 24,
+          "sample_values": [
+            "2026-06-11",
+            "2026-06-12",
+            "2026-06-13",
+            "2026-06-14",
+            "2026-06-15"
+          ],
+          "top_values": [
+            {
+              "value": "2026-06-26",
+              "count": 6
+            },
+            {
+              "value": "2026-06-27",
+              "count": 6
+            },
+            {
+              "value": "2026-06-13",
+              "count": 4
+            },
+            {
+              "value": "2026-06-14",
+              "count": 4
+            },
+            {
+              "value": "2026-06-15",
+              "count": 4
+            },
+            {
+              "value": "2026-06-16",
+              "count": 4
+            },
+            {
+              "value": "2026-06-17",
+              "count": 4
+            },
+            {
+              "value": "2026-06-18",
+              "count": 4
+            }
+          ]
+        },
+        "kickoff_time_utc": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 19,
+          "sample_values": [
+            "19:00",
+            "23:00",
+            "15:00",
+            "18:00",
+            "21:00"
+          ],
+          "top_values": [
+            {
+              "value": "18:00",
+              "count": 23
+            },
+            {
+              "value": "22:00",
+              "count": 13
+            },
+            {
+              "value": "15:00",
+              "count": 11
+            },
+            {
+              "value": "21:00",
+              "count": 11
+            },
+            {
+              "value": "23:59",
+              "count": 11
+            },
+            {
+              "value": "23:00",
+              "count": 5
+            },
+            {
+              "value": "19:00",
+              "count": 2
+            },
+            {
+              "value": "07:00",
+              "count": 2
+            }
+          ]
+        },
+        "stage_name": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 3,
+          "sample_values": [
+            "Group Stage",
+            "Round of 32",
+            "Round of 16"
+          ],
+          "top_values": [
+            {
+              "value": "Group Stage",
+              "count": 72
+            },
+            {
+              "value": "Round of 32",
+              "count": 16
+            },
+            {
+              "value": "Round of 16",
+              "count": 1
+            }
+          ]
+        },
+        "stadium_name": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "Mexico City Stadium (Estadio Azteca)",
+            "Guadalajara Stadium (Estadio Akron)",
+            "Toronto Stadium (BMO Field)",
+            "Los Angeles Stadium (SoFi Stadium)",
+            "Boston Stadium (Gillette Stadium)"
+          ],
+          "top_values": [
+            {
+              "value": "New York New Jersey Stadium (MetLife Stadium)",
+              "count": 8
+            },
+            {
+              "value": "Los Angeles Stadium (SoFi Stadium)",
+              "count": 7
+            },
+            {
+              "value": "Boston Stadium (Gillette Stadium)",
+              "count": 7
+            },
+            {
+              "value": "Seattle Stadium (Lumen Field)",
+              "count": 6
+            },
+            {
+              "value": "Atlanta Stadium (Mercedes-Benz Stadium)",
+              "count": 6
+            },
+            {
+              "value": "San Francisco Bay Area Stadium (Levi's Stadium)",
+              "count": 6
+            },
+            {
+              "value": "Houston Stadium (NRG Stadium)",
+              "count": 6
+            },
+            {
+              "value": "Miami Stadium (Hard Rock Stadium)",
+              "count": 6
+            }
+          ]
+        },
+        "city": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "Mexico City",
+            "Zapopan",
+            "Toronto",
+            "Inglewood",
+            "Foxborough"
+          ],
+          "top_values": [
+            {
+              "value": "East Rutherford",
+              "count": 8
+            },
+            {
+              "value": "Inglewood",
+              "count": 7
+            },
+            {
+              "value": "Foxborough",
+              "count": 7
+            },
+            {
+              "value": "Seattle",
+              "count": 6
+            },
+            {
+              "value": "Atlanta",
+              "count": 6
+            },
+            {
+              "value": "Santa Clara",
+              "count": 6
+            },
+            {
+              "value": "Houston",
+              "count": 6
+            },
+            {
+              "value": "Miami Gardens",
+              "count": 6
+            }
+          ]
+        },
+        "country": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 3,
+          "sample_values": [
+            "MEX",
+            "CAN",
+            "USA"
+          ],
+          "top_values": [
+            {
+              "value": "USA",
+              "count": 68
+            },
+            {
+              "value": "MEX",
+              "count": 12
+            },
+            {
+              "value": "CAN",
+              "count": 9
+            }
+          ]
+        },
+        "home_team_name": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "Mexico",
+            "South Korea",
+            "Canada",
+            "USA",
+            "Qatar"
+          ],
+          "top_values": [
+            {
+              "value": "Mexico",
+              "count": 3
+            },
+            {
+              "value": "Canada",
+              "count": 3
+            },
+            {
+              "value": "USA",
+              "count": 3
+            },
+            {
+              "value": "Brazil",
+              "count": 3
+            },
+            {
+              "value": "Germany",
+              "count": 3
+            },
+            {
+              "value": "Netherlands",
+              "count": 3
+            },
+            {
+              "value": "Spain",
+              "count": 3
+            },
+            {
+              "value": "Belgium",
+              "count": 3
+            }
+          ]
+        },
+        "home_fifa_code": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "MEX",
+            "KOR",
+            "CAN",
+            "USA",
+            "QAT"
+          ],
+          "top_values": [
+            {
+              "value": "MEX",
+              "count": 3
+            },
+            {
+              "value": "CAN",
+              "count": 3
+            },
+            {
+              "value": "USA",
+              "count": 3
+            },
+            {
+              "value": "BRA",
+              "count": 3
+            },
+            {
+              "value": "GER",
+              "count": 3
+            },
+            {
+              "value": "NED",
+              "count": 3
+            },
+            {
+              "value": "ESP",
+              "count": 3
+            },
+            {
+              "value": "BEL",
+              "count": 3
+            }
+          ]
+        },
+        "away_team_name": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "South Africa",
+            "Czechia",
+            "Bosnia and Herzegovina",
+            "Paraguay",
+            "Switzerland"
+          ],
+          "top_values": [
+            {
+              "value": "Paraguay",
+              "count": 4
+            },
+            {
+              "value": "Bosnia and Herzegovina",
+              "count": 3
+            },
+            {
+              "value": "Morocco",
+              "count": 3
+            },
+            {
+              "value": "Japan",
+              "count": 3
+            },
+            {
+              "value": "Cabo Verde",
+              "count": 3
+            },
+            {
+              "value": "Egypt",
+              "count": 3
+            },
+            {
+              "value": "Senegal",
+              "count": 3
+            },
+            {
+              "value": "Algeria",
+              "count": 3
+            }
+          ]
+        },
+        "away_fifa_code": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "RSA",
+            "CZE",
+            "BIH",
+            "PAR",
+            "SUI"
+          ],
+          "top_values": [
+            {
+              "value": "PAR",
+              "count": 4
+            },
+            {
+              "value": "BIH",
+              "count": 3
+            },
+            {
+              "value": "MAR",
+              "count": 3
+            },
+            {
+              "value": "JPN",
+              "count": 3
+            },
+            {
+              "value": "CPV",
+              "count": 3
+            },
+            {
+              "value": "EGY",
+              "count": 3
+            },
+            {
+              "value": "SEN",
+              "count": 3
+            },
+            {
+              "value": "ALG",
+              "count": 3
+            }
+          ]
+        },
+        "home_score": {
+          "dtype": "float64",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 8,
+          "sample_values": [
+            "2.0",
+            "1.0",
+            "4.0",
+            "0.0",
+            "7.0"
+          ],
+          "min": 0.0,
+          "max": 7.0,
+          "mean": 1.7955
+        },
+        "away_score": {
+          "dtype": "float64",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 6,
+          "sample_values": [
+            "0.0",
+            "1.0",
+            "2.0",
+            "4.0",
+            "3.0"
+          ],
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 1.125
+        },
+        "home_penalty_score": {
+          "dtype": "float64",
+          "non_null": 3,
+          "nulls": 86,
+          "null_pct": 96.63,
+          "distinct": 2,
+          "sample_values": [
+            "3.0",
+            "2.0"
+          ],
+          "min": 2.0,
+          "max": 3.0,
+          "mean": 2.3333
+        },
+        "away_penalty_score": {
+          "dtype": "float64",
+          "non_null": 3,
+          "nulls": 86,
+          "null_pct": 96.63,
+          "distinct": 2,
+          "sample_values": [
+            "4.0",
+            "3.0"
+          ],
+          "min": 3.0,
+          "max": 4.0,
+          "mean": 3.6667
+        },
+        "status": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 2,
+          "sample_values": [
+            "Completed",
+            "Scheduled"
+          ],
+          "top_values": [
+            {
+              "value": "Completed",
+              "count": 88
+            },
+            {
+              "value": "Scheduled",
+              "count": 1
+            }
+          ]
+        },
+        "result_type": {
+          "dtype": "str",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 3,
+          "sample_values": [
+            "Regular",
+            "Penalties",
+            "AET"
+          ],
+          "top_values": [
+            {
+              "value": "Regular",
+              "count": 83
+            },
+            {
+              "value": "Penalties",
+              "count": 3
+            },
+            {
+              "value": "AET",
+              "count": 2
+            }
+          ]
+        },
+        "home_xg": {
+          "dtype": "float64",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 69,
+          "sample_values": [
+            "1.84",
+            "1.45",
+            "1.35",
+            "2.76",
+            "0.78"
+          ],
+          "min": 0.13,
+          "max": 4.82,
+          "mean": 1.5728
+        },
+        "away_xg": {
+          "dtype": "float64",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 67,
+          "sample_values": [
+            "0.52",
+            "1.12",
+            "0.98",
+            "0.88",
+            "1.54"
+          ],
+          "min": 0.08,
+          "max": 3.58,
+          "mean": 1.0722
+        },
+        "home_goalkeeper": {
+          "dtype": "str",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 50,
+          "sample_values": [
+            "José Raúl Rangel",
+            "Seunggyu Kim",
+            "Maxime Crepeau",
+            "Matthew Charles Turner",
+            "Ibrahim Mahmoud Abunada"
+          ],
+          "top_values": [
+            {
+              "value": "José Raúl Rangel",
+              "count": 3
+            },
+            {
+              "value": "Ramsés Alisson",
+              "count": 3
+            },
+            {
+              "value": "Manuel Peter Neuer",
+              "count": 3
+            },
+            {
+              "value": "Bart Verbruggen",
+              "count": 3
+            },
+            {
+              "value": "Unai Simon",
+              "count": 3
+            },
+            {
+              "value": "Thibaut Nicolas Courtois",
+              "count": 3
+            },
+            {
+              "value": "Mike Peterson Maignan",
+              "count": 3
+            },
+            {
+              "value": "Damián Emiliano Martinez",
+              "count": 3
+            }
+          ]
+        },
+        "away_goalkeeper": {
+          "dtype": "str",
+          "non_null": 88,
+          "nulls": 1,
+          "null_pct": 1.12,
+          "distinct": 53,
+          "sample_values": [
+            "Ronwen Hayden Williams",
+            "Mat ě j Kovar",
+            "Nikola Vasilj",
+            "Roberto Junior Fernandez",
+            "Gregor Kobel"
+          ],
+          "top_values": [
+            {
+              "value": "Nikola Vasilj",
+              "count": 3
+            },
+            {
+              "value": "Yassine Bounou",
+              "count": 3
+            },
+            {
+              "value": "Zion Suzuki",
+              "count": 3
+            },
+            {
+              "value": "José Vozinha",
+              "count": 3
+            },
+            {
+              "value": "Luca Zinedine Zidane",
+              "count": 3
+            },
+            {
+              "value": "Lionel Nzau Mpasi",
+              "count": 3
+            },
+            {
+              "value": "Dominik Livakovic",
+              "count": 3
+            },
+            {
+              "value": "Jacob Mikael Widell Zetterstrom",
+              "count": 3
+            }
+          ]
+        },
+        "player_of_the_match_name": {
+          "dtype": "str",
+          "non_null": 86,
+          "nulls": 3,
+          "null_pct": 3.37,
+          "distinct": 71,
+          "sample_values": [
+            "Julián Andrés Quinones",
+            "Inbeom Hwang",
+            "Ismaël Kenneth Jordan Kone",
+            "Folarin Jolaoluwa Balogun",
+            "Ibrahim Mahmoud Abunada"
+          ],
+          "top_values": [
+            {
+              "value": "Lionel Andrés Messi",
+              "count": 4
+            },
+            {
+              "value": "José Vozinha",
+              "count": 3
+            },
+            {
+              "value": "Julián Andrés Quinones",
+              "count": 2
+            },
+            {
+              "value": "Folarin Jolaoluwa Balogun",
+              "count": 2
+            },
+            {
+              "value": "José Vinicius",
+              "count": 2
+            },
+            {
+              "value": "Ramin Rezaeian",
+              "count": 2
+            },
+            {
+              "value": "Erling Braut Haaland",
+              "count": 2
+            },
+            {
+              "value": "Johan Kula Manzambi",
+              "count": 2
+            }
+          ]
+        },
+        "referee_name": {
+          "dtype": "str",
+          "non_null": 89,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 28,
+          "sample_values": [
+            "Szymon Marciniak",
+            "Daniele Orsato",
+            "Michael Oliver",
+            "Anthony Taylor",
+            "Clément Turpin"
+          ],
+          "top_values": [
+            {
+              "value": "Clément Turpin",
+              "count": 6
+            },
+            {
+              "value": "Danny Makkelie",
+              "count": 6
+            },
+            {
+              "value": "Jesús Valenzuela",
+              "count": 6
+            },
+            {
+              "value": "Wilton Sampaio",
+              "count": 6
+            },
+            {
+              "value": "Szymon Marciniak",
+              "count": 5
+            },
+            {
+              "value": "Daniele Orsato",
+              "count": 5
+            },
+            {
+              "value": "Michael Oliver",
+              "count": 5
+            },
+            {
+              "value": "Anthony Taylor",
+              "count": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": "2026.player_stats",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/player_stats.csv",
+      "clean_file_csv": "data/clean/2026__player_stats.csv",
+      "clean_file_parquet": "data/clean/2026__player_stats.parquet",
+      "rows_raw": 1248,
+      "rows_clean": 1248,
+      "columns_raw": [
+        "player_id",
+        "player_name",
+        "team_id",
+        "position",
+        "matches_played",
+        "matches_started",
+        "minutes_played",
+        "goals",
+        "assists",
+        "shots",
+        "shots_on_target",
+        "yellow_cards",
+        "red_cards",
+        "penalty_goals",
+        "own_goals",
+        "clean_sheets",
+        "saves",
+        "goals_conceded",
+        "average_rating",
+        "data_source",
+        "last_verified"
+      ],
+      "columns_clean": [
+        "player_id",
+        "player_name",
+        "team_id",
+        "position",
+        "matches_played",
+        "matches_started",
+        "minutes_played",
+        "goals",
+        "assists",
+        "shots",
+        "shots_on_target",
+        "yellow_cards",
+        "red_cards",
+        "penalty_goals",
+        "own_goals",
+        "clean_sheets",
+        "saves",
+        "goals_conceded",
+        "average_rating",
+        "data_source",
+        "last_verified"
+      ],
+      "grain": "One player tournament-stat row for the 2026 World Cup.",
+      "data_class": "post-match accumulated player statistics",
+      "recommended_role": "Tournament player production and goalkeeper/discipline summaries.",
+      "candidate_key": [
+        "player_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "player_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "player_id": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 1248,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 1248.0,
+          "mean": 624.5
+        },
+        "player_name": {
+          "dtype": "str",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 1241,
+          "sample_values": [
+            "José Raúl Rangel",
+            "Jorge Eduardo Sanchez",
+            "César Jasib Montes",
+            "Edson Omar Alvarez",
+            "Johan Felipe Vasquez"
+          ],
+          "top_values": [
+            {
+              "value": "Mc",
+              "count": 7
+            },
+            {
+              "value": "Ali Ahmed",
+              "count": 2
+            },
+            {
+              "value": "José Raúl Rangel",
+              "count": 1
+            },
+            {
+              "value": "Jorge Eduardo Sanchez",
+              "count": 1
+            },
+            {
+              "value": "César Jasib Montes",
+              "count": 1
+            },
+            {
+              "value": "Edson Omar Alvarez",
+              "count": 1
+            },
+            {
+              "value": "Johan Felipe Vasquez",
+              "count": 1
+            },
+            {
+              "value": "Erik Antonio Lira",
+              "count": 1
+            }
+          ]
+        },
+        "team_id": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 48.0,
+          "mean": 24.5
+        },
+        "position": {
+          "dtype": "str",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 4,
+          "sample_values": [
+            "GK",
+            "DEF",
+            "MID",
+            "FWD"
+          ],
+          "top_values": [
+            {
+              "value": "DEF",
+              "count": 421
+            },
+            {
+              "value": "MID",
+              "count": 369
+            },
+            {
+              "value": "FWD",
+              "count": 313
+            },
+            {
+              "value": "GK",
+              "count": 145
+            }
+          ]
+        },
+        "matches_played": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 5,
+          "sample_values": [
+            "4",
+            "3",
+            "2",
+            "1",
+            "0"
+          ],
+          "min": 0.0,
+          "max": 4.0,
+          "mean": 2.2276
+        },
+        "matches_started": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 5,
+          "sample_values": [
+            "4",
+            "3",
+            "2",
+            "1",
+            "0"
+          ],
+          "min": 0.0,
+          "max": 4.0,
+          "mean": 1.5513
+        },
+        "minutes_played": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 320,
+          "sample_values": [
+            "348",
+            "270",
+            "194",
+            "256",
+            "207"
+          ],
+          "min": 0.0,
+          "max": 390.0,
+          "mean": 142.2893
+        },
+        "goals": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 8,
+          "sample_values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "min": 0.0,
+          "max": 7.0,
+          "mean": 0.1987
+        },
+        "assists": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 6,
+          "sample_values": [
+            "0",
+            "1",
+            "3",
+            "2",
+            "4"
+          ],
+          "min": 0.0,
+          "max": 6.0,
+          "mean": 0.1362
+        },
+        "shots": {
+          "dtype": "float64",
+          "non_null": 0,
+          "nulls": 1248,
+          "null_pct": 100.0,
+          "distinct": 0,
+          "sample_values": [],
+          "top_values": []
+        },
+        "shots_on_target": {
+          "dtype": "float64",
+          "non_null": 0,
+          "nulls": 1248,
+          "null_pct": 100.0,
+          "distinct": 0,
+          "sample_values": [],
+          "top_values": []
+        },
+        "yellow_cards": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 3,
+          "sample_values": [
+            "0",
+            "1",
+            "2"
+          ],
+          "min": 0.0,
+          "max": 2.0,
+          "mean": 0.1747
+        },
+        "red_cards": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 2,
+          "sample_values": [
+            "0",
+            "1"
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.0088
+        },
+        "penalty_goals": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 2,
+          "sample_values": [
+            "0",
+            "1"
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.0072
+        },
+        "own_goals": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 2,
+          "sample_values": [
+            "0",
+            "1"
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.008
+        },
+        "clean_sheets": {
+          "dtype": "float64",
+          "non_null": 145,
+          "nulls": 1103,
+          "null_pct": 88.38,
+          "distinct": 5,
+          "sample_values": [
+            "4.0",
+            "0.0",
+            "1.0",
+            "2.0",
+            "3.0"
+          ],
+          "min": 0.0,
+          "max": 4.0,
+          "mean": 0.3241
+        },
+        "saves": {
+          "dtype": "float64",
+          "non_null": 145,
+          "nulls": 1103,
+          "null_pct": 88.38,
+          "distinct": 21,
+          "sample_values": [
+            "5.0",
+            "0.0",
+            "17.0",
+            "8.0",
+            "9.0"
+          ],
+          "min": 0.0,
+          "max": 25.0,
+          "mean": 3.3862
+        },
+        "goals_conceded": {
+          "dtype": "float64",
+          "non_null": 145,
+          "nulls": 1103,
+          "null_pct": 88.38,
+          "distinct": 11,
+          "sample_values": [
+            "0.0",
+            "4.0",
+            "3.0",
+            "6.0",
+            "8.0"
+          ],
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 1.8138
+        },
+        "average_rating": {
+          "dtype": "float64",
+          "non_null": 0,
+          "nulls": 1248,
+          "null_pct": 100.0,
+          "distinct": 0,
+          "sample_values": [],
+          "top_values": []
+        },
+        "data_source": {
+          "dtype": "str",
+          "non_null": 1020,
+          "nulls": 228,
+          "null_pct": 18.27,
+          "distinct": 1,
+          "sample_values": [
+            "sofascore.com"
+          ],
+          "top_values": [
+            {
+              "value": "sofascore.com",
+              "count": 1020
+            }
+          ]
+        },
+        "last_verified": {
+          "dtype": "str",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 1,
+          "sample_values": [
+            "2026-07-01"
+          ],
+          "top_values": [
+            {
+              "value": "2026-07-01",
+              "count": 1248
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": "2026.referees",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/referees.csv",
+      "clean_file_csv": "data/clean/2026__referees.csv",
+      "clean_file_parquet": "data/clean/2026__referees.parquet",
+      "rows_raw": 28,
+      "rows_clean": 28,
+      "columns_raw": [
+        "referee_id",
+        "name",
+        "country",
+        "avg_cards_per_game"
+      ],
+      "columns_clean": [
+        "referee_id",
+        "name",
+        "country",
+        "avg_cards_per_game"
+      ],
+      "grain": "One referee assigned in the 2026 dataset.",
+      "data_class": "referee metadata",
+      "recommended_role": "Referee country and average-card context.",
+      "candidate_key": [
+        "referee_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "referee_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "referee_id": {
+          "dtype": "int64",
+          "non_null": 28,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 28,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 28.0,
+          "mean": 14.5
+        },
+        "name": {
+          "dtype": "str",
+          "non_null": 28,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 28,
+          "sample_values": [
+            "Szymon Marciniak",
+            "Daniele Orsato",
+            "Michael Oliver",
+            "Anthony Taylor",
+            "Clément Turpin"
+          ],
+          "top_values": [
+            {
+              "value": "Szymon Marciniak",
+              "count": 1
+            },
+            {
+              "value": "Daniele Orsato",
+              "count": 1
+            },
+            {
+              "value": "Michael Oliver",
+              "count": 1
+            },
+            {
+              "value": "Anthony Taylor",
+              "count": 1
+            },
+            {
+              "value": "Clément Turpin",
+              "count": 1
+            },
+            {
+              "value": "Danny Makkelie",
+              "count": 1
+            },
+            {
+              "value": "Jesús Valenzuela",
+              "count": 1
+            },
+            {
+              "value": "Wilton Sampaio",
+              "count": 1
+            }
+          ]
+        },
+        "country": {
+          "dtype": "str",
+          "non_null": 28,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 24,
+          "sample_values": [
+            "Poland",
+            "Italy",
+            "England",
+            "France",
+            "Netherlands"
+          ],
+          "top_values": [
+            {
+              "value": "Italy",
+              "count": 2
+            },
+            {
+              "value": "England",
+              "count": 2
+            },
+            {
+              "value": "Brazil",
+              "count": 2
+            },
+            {
+              "value": "Argentina",
+              "count": 2
+            },
+            {
+              "value": "Poland",
+              "count": 1
+            },
+            {
+              "value": "France",
+              "count": 1
+            },
+            {
+              "value": "Netherlands",
+              "count": 1
+            },
+            {
+              "value": "Venezuela",
+              "count": 1
+            }
+          ]
+        },
+        "avg_cards_per_game": {
+          "dtype": "float64",
+          "non_null": 16,
+          "nulls": 12,
+          "null_pct": 42.86,
+          "distinct": 15,
+          "sample_values": [
+            "4.2",
+            "4.8",
+            "3.9",
+            "4.1",
+            "3.6"
+          ],
+          "min": 3.4,
+          "max": 5.5,
+          "mean": 4.3125
+        }
+      }
+    },
+    {
+      "table_id": "2026.squads_and_players",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/squads_and_players.csv",
+      "clean_file_csv": "data/clean/2026__squads_and_players.csv",
+      "clean_file_parquet": "data/clean/2026__squads_and_players.parquet",
+      "rows_raw": 1248,
+      "rows_clean": 1248,
+      "columns_raw": [
+        "player_id",
+        "team_id",
+        "player_name",
+        "position",
+        "club_team",
+        "market_value_eur",
+        "caps",
+        "date_of_birth",
+        "height_cm",
+        "goals"
+      ],
+      "columns_clean": [
+        "player_id",
+        "team_id",
+        "player_name",
+        "position",
+        "club_team",
+        "market_value_eur",
+        "caps",
+        "date_of_birth",
+        "height_cm",
+        "goals"
+      ],
+      "grain": "One rostered player for a 2026 team.",
+      "data_class": "roster metadata with pre/during-tournament attributes",
+      "recommended_role": "Roster age, height, caps, club, market value and national-team goal context.",
+      "candidate_key": [
+        "player_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "player_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "player_id": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 1248,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 1248.0,
+          "mean": 624.5
+        },
+        "team_id": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 48.0,
+          "mean": 24.5
+        },
+        "player_name": {
+          "dtype": "str",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 1241,
+          "sample_values": [
+            "José Raúl Rangel",
+            "Jorge Eduardo Sanchez",
+            "César Jasib Montes",
+            "Edson Omar Alvarez",
+            "Johan Felipe Vasquez"
+          ],
+          "top_values": [
+            {
+              "value": "Mc",
+              "count": 7
+            },
+            {
+              "value": "Ali Ahmed",
+              "count": 2
+            },
+            {
+              "value": "José Raúl Rangel",
+              "count": 1
+            },
+            {
+              "value": "Jorge Eduardo Sanchez",
+              "count": 1
+            },
+            {
+              "value": "César Jasib Montes",
+              "count": 1
+            },
+            {
+              "value": "Edson Omar Alvarez",
+              "count": 1
+            },
+            {
+              "value": "Johan Felipe Vasquez",
+              "count": 1
+            },
+            {
+              "value": "Erik Antonio Lira",
+              "count": 1
+            }
+          ]
+        },
+        "position": {
+          "dtype": "str",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 4,
+          "sample_values": [
+            "GK",
+            "DEF",
+            "MID",
+            "FWD"
+          ],
+          "top_values": [
+            {
+              "value": "DEF",
+              "count": 421
+            },
+            {
+              "value": "MID",
+              "count": 369
+            },
+            {
+              "value": "FWD",
+              "count": 313
+            },
+            {
+              "value": "GK",
+              "count": 145
+            }
+          ]
+        },
+        "club_team": {
+          "dtype": "str",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 450,
+          "sample_values": [
+            "CD Guadalajara",
+            "PAOK Saloniki",
+            "FC Lokomotiv Moscow",
+            "Fenerbahçe SK",
+            "Genoa CFC"
+          ],
+          "top_values": [
+            {
+              "value": "Manchester City FC",
+              "count": 19
+            },
+            {
+              "value": "FC Bayern München",
+              "count": 17
+            },
+            {
+              "value": "Paris Saint-Germain",
+              "count": 16
+            },
+            {
+              "value": "Arsenal FC",
+              "count": 15
+            },
+            {
+              "value": "FC Barcelona",
+              "count": 15
+            },
+            {
+              "value": "Atlético De Madrid",
+              "count": 12
+            },
+            {
+              "value": "Manchester United FC",
+              "count": 12
+            },
+            {
+              "value": "Al Hilal SC",
+              "count": 12
+            }
+          ]
+        },
+        "market_value_eur": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 92,
+          "sample_values": [
+            "6500000",
+            "2000000",
+            "7500000",
+            "15000000",
+            "12000000"
+          ],
+          "min": 25000.0,
+          "max": 200000000.0,
+          "mean": 13736658.6538
+        },
+        "caps": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 137,
+          "sample_values": [
+            "15",
+            "59",
+            "69",
+            "100",
+            "47"
+          ],
+          "min": 0.0,
+          "max": 229.0,
+          "mean": 34.9912
+        },
+        "date_of_birth": {
+          "dtype": "str",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 1115,
+          "sample_values": [
+            "2000-02-25",
+            "1997-12-10",
+            "1997-02-24",
+            "1997-10-24",
+            "1998-10-22"
+          ],
+          "top_values": [
+            {
+              "value": "2001-08-25",
+              "count": 4
+            },
+            {
+              "value": "1997-02-24",
+              "count": 3
+            },
+            {
+              "value": "2000-07-07",
+              "count": 3
+            },
+            {
+              "value": "2000-10-10",
+              "count": 3
+            },
+            {
+              "value": "1999-02-25",
+              "count": 3
+            },
+            {
+              "value": "2003-07-12",
+              "count": 3
+            },
+            {
+              "value": "1998-05-26",
+              "count": 3
+            },
+            {
+              "value": "1996-06-22",
+              "count": 3
+            }
+          ]
+        },
+        "height_cm": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 40,
+          "sample_values": [
+            "190",
+            "176",
+            "191",
+            "180",
+            "182"
+          ],
+          "min": 160.0,
+          "max": 205.0,
+          "mean": 182.7756
+        },
+        "goals": {
+          "dtype": "int64",
+          "non_null": 1248,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 55,
+          "sample_values": [
+            "0",
+            "3",
+            "4",
+            "7",
+            "46"
+          ],
+          "min": 0.0,
+          "max": 143.0,
+          "mean": 4.5232
+        }
+      }
+    },
+    {
+      "table_id": "2026.teams",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/teams.csv",
+      "clean_file_csv": "data/clean/2026__teams.csv",
+      "clean_file_parquet": "data/clean/2026__teams.parquet",
+      "rows_raw": 48,
+      "rows_clean": 48,
+      "columns_raw": [
+        "team_id",
+        "team_name",
+        "fifa_code",
+        "group_letter",
+        "confederation",
+        "fifa_ranking_pre_tournament",
+        "elo_rating",
+        "manager_name"
+      ],
+      "columns_clean": [
+        "team_id",
+        "team_name",
+        "fifa_code",
+        "group_letter",
+        "confederation",
+        "fifa_ranking_pre_tournament",
+        "elo_rating",
+        "manager_name"
+      ],
+      "grain": "One national team in the 2026 tournament.",
+      "data_class": "team metadata",
+      "recommended_role": "Team names, FIFA codes, groups, confederations, ranking and Elo.",
+      "candidate_key": [
+        "team_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "team_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "team_id": {
+          "dtype": "int64",
+          "non_null": 48,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 48.0,
+          "mean": 24.5
+        },
+        "team_name": {
+          "dtype": "str",
+          "non_null": 48,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "Mexico",
+            "South Africa",
+            "South Korea",
+            "Czechia",
+            "Canada"
+          ],
+          "top_values": [
+            {
+              "value": "Mexico",
+              "count": 1
+            },
+            {
+              "value": "South Africa",
+              "count": 1
+            },
+            {
+              "value": "South Korea",
+              "count": 1
+            },
+            {
+              "value": "Czechia",
+              "count": 1
+            },
+            {
+              "value": "Canada",
+              "count": 1
+            },
+            {
+              "value": "Bosnia and Herzegovina",
+              "count": 1
+            },
+            {
+              "value": "Qatar",
+              "count": 1
+            },
+            {
+              "value": "Switzerland",
+              "count": 1
+            }
+          ]
+        },
+        "fifa_code": {
+          "dtype": "str",
+          "non_null": 48,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "MEX",
+            "RSA",
+            "KOR",
+            "CZE",
+            "CAN"
+          ],
+          "top_values": [
+            {
+              "value": "MEX",
+              "count": 1
+            },
+            {
+              "value": "RSA",
+              "count": 1
+            },
+            {
+              "value": "KOR",
+              "count": 1
+            },
+            {
+              "value": "CZE",
+              "count": 1
+            },
+            {
+              "value": "CAN",
+              "count": 1
+            },
+            {
+              "value": "BIH",
+              "count": 1
+            },
+            {
+              "value": "QAT",
+              "count": 1
+            },
+            {
+              "value": "SUI",
+              "count": 1
+            }
+          ]
+        },
+        "group_letter": {
+          "dtype": "str",
+          "non_null": 48,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 12,
+          "sample_values": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "top_values": [
+            {
+              "value": "A",
+              "count": 4
+            },
+            {
+              "value": "B",
+              "count": 4
+            },
+            {
+              "value": "C",
+              "count": 4
+            },
+            {
+              "value": "D",
+              "count": 4
+            },
+            {
+              "value": "E",
+              "count": 4
+            },
+            {
+              "value": "F",
+              "count": 4
+            },
+            {
+              "value": "G",
+              "count": 4
+            },
+            {
+              "value": "H",
+              "count": 4
+            }
+          ]
+        },
+        "confederation": {
+          "dtype": "str",
+          "non_null": 48,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 6,
+          "sample_values": [
+            "CONCACAF",
+            "CAF",
+            "AFC",
+            "UEFA",
+            "CONMEBOL"
+          ],
+          "top_values": [
+            {
+              "value": "UEFA",
+              "count": 16
+            },
+            {
+              "value": "CAF",
+              "count": 10
+            },
+            {
+              "value": "AFC",
+              "count": 9
+            },
+            {
+              "value": "CONCACAF",
+              "count": 6
+            },
+            {
+              "value": "CONMEBOL",
+              "count": 6
+            },
+            {
+              "value": "OFC",
+              "count": 1
+            }
+          ]
+        },
+        "fifa_ranking_pre_tournament": {
+          "dtype": "int64",
+          "non_null": 48,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "14",
+            "60",
+            "22",
+            "40",
+            "33"
+          ],
+          "min": 1.0,
+          "max": 85.0,
+          "mean": 32.6875
+        },
+        "elo_rating": {
+          "dtype": "int64",
+          "non_null": 48,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "1810",
+            "1620",
+            "1800",
+            "1740",
+            "1795"
+          ],
+          "min": 1510.0,
+          "max": 2150.0,
+          "mean": 1801.5625
+        },
+        "manager_name": {
+          "dtype": "str",
+          "non_null": 48,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 48,
+          "sample_values": [
+            "Javier Aguirre",
+            "Hugo Broos",
+            "Hong Myung-bo",
+            "Miroslav Koubek",
+            "Jesse Marsch"
+          ],
+          "top_values": [
+            {
+              "value": "Javier Aguirre",
+              "count": 1
+            },
+            {
+              "value": "Hugo Broos",
+              "count": 1
+            },
+            {
+              "value": "Hong Myung-bo",
+              "count": 1
+            },
+            {
+              "value": "Miroslav Koubek",
+              "count": 1
+            },
+            {
+              "value": "Jesse Marsch",
+              "count": 1
+            },
+            {
+              "value": "Sergej Barbarez",
+              "count": 1
+            },
+            {
+              "value": "Julen Lopetegui",
+              "count": 1
+            },
+            {
+              "value": "Murat Yakin",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "table_id": "2026.tournament_stages",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/tournament_stages.csv",
+      "clean_file_csv": "data/clean/2026__tournament_stages.csv",
+      "clean_file_parquet": "data/clean/2026__tournament_stages.parquet",
+      "rows_raw": 7,
+      "rows_clean": 7,
+      "columns_raw": [
+        "stage_id",
+        "stage_name",
+        "is_knockout"
+      ],
+      "columns_clean": [
+        "stage_id",
+        "stage_name",
+        "is_knockout"
+      ],
+      "grain": "One 2026 tournament stage.",
+      "data_class": "stage metadata",
+      "recommended_role": "Stage labels and knockout/group-stage partitioning.",
+      "candidate_key": [
+        "stage_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "stage_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "stage_id": {
+          "dtype": "int64",
+          "non_null": 7,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 7,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 7.0,
+          "mean": 4.0
+        },
+        "stage_name": {
+          "dtype": "str",
+          "non_null": 7,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 7,
+          "sample_values": [
+            "Group Stage",
+            "Round of 32",
+            "Round of 16",
+            "Quarter-finals",
+            "Semi-finals"
+          ],
+          "top_values": [
+            {
+              "value": "Group Stage",
+              "count": 1
+            },
+            {
+              "value": "Round of 32",
+              "count": 1
+            },
+            {
+              "value": "Round of 16",
+              "count": 1
+            },
+            {
+              "value": "Quarter-finals",
+              "count": 1
+            },
+            {
+              "value": "Semi-finals",
+              "count": 1
+            },
+            {
+              "value": "Third-place match",
+              "count": 1
+            },
+            {
+              "value": "Final",
+              "count": 1
+            }
+          ]
+        },
+        "is_knockout": {
+          "dtype": "bool",
+          "non_null": 7,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 2,
+          "sample_values": [
+            "False",
+            "True"
+          ],
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.8571
+        }
+      }
+    },
+    {
+      "table_id": "2026.venues",
+      "source_dataset": "mominullptr/fifa-world-cup-2026-dataset",
+      "source_file": "data/raw/mominullptr_fifa-world-cup-2026-dataset/venues.csv",
+      "clean_file_csv": "data/clean/2026__venues.csv",
+      "clean_file_parquet": "data/clean/2026__venues.parquet",
+      "rows_raw": 16,
+      "rows_clean": 16,
+      "columns_raw": [
+        "venue_id",
+        "stadium_name",
+        "city",
+        "country",
+        "capacity",
+        "latitude",
+        "longitude",
+        "elevation_meters"
+      ],
+      "columns_clean": [
+        "venue_id",
+        "stadium_name",
+        "city",
+        "country",
+        "capacity",
+        "latitude",
+        "longitude",
+        "elevation_meters"
+      ],
+      "grain": "One 2026 host venue.",
+      "data_class": "venue metadata",
+      "recommended_role": "Venue, host-country, capacity, coordinate and altitude analysis.",
+      "candidate_key": [
+        "venue_id"
+      ],
+      "candidate_key_check": {
+        "columns_present": [
+          "venue_id"
+        ],
+        "unique": true,
+        "duplicate_rows": 0,
+        "null_key_rows": 0
+      },
+      "columns": {
+        "venue_id": {
+          "dtype": "int64",
+          "non_null": 16,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "min": 1.0,
+          "max": 16.0,
+          "mean": 8.5
+        },
+        "stadium_name": {
+          "dtype": "str",
+          "non_null": 16,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "Mexico City Stadium (Estadio Azteca)",
+            "New York New Jersey Stadium (MetLife Stadium)",
+            "Los Angeles Stadium (SoFi Stadium)",
+            "Dallas Stadium (AT&T Stadium)",
+            "Vancouver Stadium (BC Place)"
+          ],
+          "top_values": [
+            {
+              "value": "Mexico City Stadium (Estadio Azteca)",
+              "count": 1
+            },
+            {
+              "value": "New York New Jersey Stadium (MetLife Stadium)",
+              "count": 1
+            },
+            {
+              "value": "Los Angeles Stadium (SoFi Stadium)",
+              "count": 1
+            },
+            {
+              "value": "Dallas Stadium (AT&T Stadium)",
+              "count": 1
+            },
+            {
+              "value": "Vancouver Stadium (BC Place)",
+              "count": 1
+            },
+            {
+              "value": "Toronto Stadium (BMO Field)",
+              "count": 1
+            },
+            {
+              "value": "Guadalajara Stadium (Estadio Akron)",
+              "count": 1
+            },
+            {
+              "value": "Monterrey Stadium (Estadio BBVA)",
+              "count": 1
+            }
+          ]
+        },
+        "city": {
+          "dtype": "str",
+          "non_null": 16,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "Mexico City",
+            "East Rutherford",
+            "Inglewood",
+            "Arlington",
+            "Vancouver"
+          ],
+          "top_values": [
+            {
+              "value": "Mexico City",
+              "count": 1
+            },
+            {
+              "value": "East Rutherford",
+              "count": 1
+            },
+            {
+              "value": "Inglewood",
+              "count": 1
+            },
+            {
+              "value": "Arlington",
+              "count": 1
+            },
+            {
+              "value": "Vancouver",
+              "count": 1
+            },
+            {
+              "value": "Toronto",
+              "count": 1
+            },
+            {
+              "value": "Zapopan",
+              "count": 1
+            },
+            {
+              "value": "Guadalupe",
+              "count": 1
+            }
+          ]
+        },
+        "country": {
+          "dtype": "str",
+          "non_null": 16,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 3,
+          "sample_values": [
+            "MEX",
+            "USA",
+            "CAN"
+          ],
+          "top_values": [
+            {
+              "value": "USA",
+              "count": 11
+            },
+            {
+              "value": "MEX",
+              "count": 3
+            },
+            {
+              "value": "CAN",
+              "count": 2
+            }
+          ]
+        },
+        "capacity": {
+          "dtype": "int64",
+          "non_null": 16,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "80824",
+            "82500",
+            "70240",
+            "80000",
+            "54500"
+          ],
+          "min": 30000.0,
+          "max": 82500.0,
+          "mean": 66075.6875
+        },
+        "latitude": {
+          "dtype": "float64",
+          "non_null": 16,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "19.3031",
+            "40.8136",
+            "33.9535",
+            "32.7473",
+            "49.2768"
+          ],
+          "min": 19.3031,
+          "max": 49.2768,
+          "mean": 35.0947
+        },
+        "longitude": {
+          "dtype": "float64",
+          "non_null": 16,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 16,
+          "sample_values": [
+            "-99.1506",
+            "-74.0744",
+            "-118.339",
+            "-97.0928",
+            "-123.112"
+          ],
+          "min": -123.112,
+          "max": -71.2643,
+          "mean": -96.26
+        },
+        "elevation_meters": {
+          "dtype": "int64",
+          "non_null": 16,
+          "nulls": 0,
+          "null_pct": 0.0,
+          "distinct": 15,
+          "sample_values": [
+            "2200",
+            "7",
+            "30",
+            "184",
+            "9"
+          ],
+          "min": 2.0,
+          "max": 2200.0,
+          "mean": 331.8125
+        }
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from_table": "2026.matches",
+      "from_columns": [
+        "home_team_id",
+        "away_team_id"
+      ],
+      "to_table": "2026.teams",
+      "to_columns": [
+        "team_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "home_team_id",
+            "checked": true,
+            "non_null_source_rows": 89,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          },
+          {
+            "column": "away_team_id",
+            "checked": true,
+            "non_null_source_rows": 89,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.matches",
+      "from_columns": [
+        "stage_id"
+      ],
+      "to_table": "2026.tournament_stages",
+      "to_columns": [
+        "stage_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "stage_id",
+            "checked": true,
+            "non_null_source_rows": 89,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.matches",
+      "from_columns": [
+        "venue_id"
+      ],
+      "to_table": "2026.venues",
+      "to_columns": [
+        "venue_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "venue_id",
+            "checked": true,
+            "non_null_source_rows": 89,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.matches",
+      "from_columns": [
+        "referee_id"
+      ],
+      "to_table": "2026.referees",
+      "to_columns": [
+        "referee_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "referee_id",
+            "checked": true,
+            "non_null_source_rows": 89,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.matches",
+      "from_columns": [
+        "player_of_the_match_id"
+      ],
+      "to_table": "2026.squads_and_players",
+      "to_columns": [
+        "player_id"
+      ],
+      "status": "nullable, verified for non-null values",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "player_of_the_match_id",
+            "checked": true,
+            "non_null_source_rows": 86,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.match_events",
+      "from_columns": [
+        "match_id"
+      ],
+      "to_table": "2026.matches",
+      "to_columns": [
+        "match_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "match_id",
+            "checked": true,
+            "non_null_source_rows": 694,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.match_events",
+      "from_columns": [
+        "team_id"
+      ],
+      "to_table": "2026.teams",
+      "to_columns": [
+        "team_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "team_id",
+            "checked": true,
+            "non_null_source_rows": 694,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.match_events",
+      "from_columns": [
+        "player_id"
+      ],
+      "to_table": "2026.squads_and_players",
+      "to_columns": [
+        "player_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "player_id",
+            "checked": true,
+            "non_null_source_rows": 694,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.match_lineups",
+      "from_columns": [
+        "match_id"
+      ],
+      "to_table": "2026.matches",
+      "to_columns": [
+        "match_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "match_id",
+            "checked": true,
+            "non_null_source_rows": 4576,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.match_lineups",
+      "from_columns": [
+        "team_id"
+      ],
+      "to_table": "2026.teams",
+      "to_columns": [
+        "team_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "team_id",
+            "checked": true,
+            "non_null_source_rows": 4576,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.match_lineups",
+      "from_columns": [
+        "player_id"
+      ],
+      "to_table": "2026.squads_and_players",
+      "to_columns": [
+        "player_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "player_id",
+            "checked": true,
+            "non_null_source_rows": 4576,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.match_team_stats",
+      "from_columns": [
+        "match_id"
+      ],
+      "to_table": "2026.matches",
+      "to_columns": [
+        "match_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "match_id",
+            "checked": true,
+            "non_null_source_rows": 156,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.match_team_stats",
+      "from_columns": [
+        "team_id"
+      ],
+      "to_table": "2026.teams",
+      "to_columns": [
+        "team_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "team_id",
+            "checked": true,
+            "non_null_source_rows": 156,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.player_stats",
+      "from_columns": [
+        "player_id"
+      ],
+      "to_table": "2026.squads_and_players",
+      "to_columns": [
+        "player_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "player_id",
+            "checked": true,
+            "non_null_source_rows": 1248,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "2026.player_stats",
+      "from_columns": [
+        "team_id"
+      ],
+      "to_table": "2026.teams",
+      "to_columns": [
+        "team_id"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "team_id",
+            "checked": true,
+            "non_null_source_rows": 1248,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "historical_abecklas.WorldCupPlayers",
+      "from_columns": [
+        "matchid"
+      ],
+      "to_table": "historical_abecklas.WorldCupMatches",
+      "to_columns": [
+        "matchid"
+      ],
+      "status": "verified for non-null match IDs after cleanup",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "matchid",
+            "checked": true,
+            "non_null_source_rows": 37784,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "historical_abecklas.WorldCupMatches",
+      "from_columns": [
+        "year"
+      ],
+      "to_table": "historical_abecklas.WorldCups",
+      "to_columns": [
+        "year"
+      ],
+      "status": "verified after cleanup",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "year",
+            "checked": true,
+            "non_null_source_rows": 852,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    },
+    {
+      "from_table": "historical_evangower.wcmatches",
+      "from_columns": [
+        "year"
+      ],
+      "to_table": "historical_evangower.worldcups",
+      "to_columns": [
+        "year"
+      ],
+      "status": "verified",
+      "validation": {
+        "checked": true,
+        "column_checks": [
+          {
+            "column": "year",
+            "checked": true,
+            "non_null_source_rows": 900,
+            "missing_distinct_values": 0,
+            "sample_missing_values": [],
+            "passes": true
+          }
+        ],
+        "passes": true
+      }
+    }
+  ],
+  "cleaning_notes": [
+    "Column names normalized to snake_case in cleaned outputs; raw files are preserved separately.",
+    "String columns were stripped of surrounding whitespace and empty strings normalized to null.",
+    "All-null rows were dropped. This is material for abecklas WorldCupMatches.csv, whose raw file contains many trailing blank rows.",
+    "Date-like columns were parsed and emitted as ISO yyyy-mm-dd strings when parseable.",
+    "The 2026 dataset is post-match and in-progress as of the downloaded Kaggle version; experiments must state the download/version date before claiming tournament-wide truths.",
+    "Historical datasets differ in coverage: abecklas downloaded files end at 2014; evangower downloaded files include tournaments through 2018. Neither downloaded historical bundle includes 2022 match-level results."
+  ],
+  "known_gaps_and_traps": [
+    "The 2026 dataset contains completed-match statistics and tournament metadata; because the tournament is in progress, final-stage/scheduled coverage can change in later Kaggle versions.",
+    "The 2026 squads/player names include accents and some inconsistent transliteration in denormalized fields; prefer integer IDs for joins.",
+    "abecklas WorldCupMatches.csv has 4,572 raw rows but far fewer non-empty match rows after cleanup; do not analyze raw row counts as match counts.",
+    "abecklas WorldCups.csv stores attendance with dot thousands separators as strings, while evangower worldcups.csv stores numeric attendance.",
+    "Historical team names vary across datasets, e.g. USA vs United States and Czechia/Czechoslovakia; join historical sources by careful normalization, not naive team-name equality.",
+    "WorldCupPlayers.Event contains compact event codes in one text field; downstream event analyses need a parser and manual validation against FIFA conventions."
+  ]
+}
